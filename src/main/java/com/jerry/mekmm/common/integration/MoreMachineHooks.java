@@ -33,6 +33,9 @@ public final class MoreMachineHooks {
     public final IntegrationInfo evolvedMekanism;
     public final IntegrationInfo mekanismgenerators;
     public final IntegrationInfo ftbUltimine;
+    public final IntegrationInfo appliedEnergistics;
+    public final IntegrationInfo immersiveEngineering;
+    public final IntegrationInfo mysticalAgriculture;
 
     public MoreMachineHooks() {
         ModList modList = ModList.get();
@@ -41,5 +44,8 @@ public final class MoreMachineHooks {
         evolvedMekanism = new IntegrationInfo("evolvedmekanism", loadedCheck);
         mekanismgenerators = new IntegrationInfo("mekanismgenerators", loadedCheck);
         ftbUltimine = new IntegrationInfo("ftbultimine", loadedCheck);
+        appliedEnergistics = new IntegrationInfo("ae2", loadedCheck);
+        immersiveEngineering = new IntegrationInfo("immersiveengineering", loadedCheck);
+        mysticalAgriculture = new IntegrationInfo("mysticalagriculture", loadedCheck);
     }
 }

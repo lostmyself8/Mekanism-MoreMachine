@@ -7,6 +7,7 @@
     "MixinItemConfigurator",
     "MixinMekanismBlocks",
     "client.recipe_viewer.MixinMekanismEmi",
+    "recipe.MekanismRecipeTypeInvoker",
     "recipe.MixinMekanismRecipeType",
     "recipe.lookup.monitor.MixinRecipeCacheLookupMonitor",
     "resource.ore.MixinOreType",

@@ -1,8 +1,10 @@
 [versions]
 jei = "19.21.0.247"
+ae2_jei = "7727898"
 emi = "1.1.22+1.21.1"
 crt = "21.0.35"
 mekanism = "1.21.1-10.7.19.85"
+ae2 = "19.2.11"
 shimmer = "1.20.1-0.2.4"
 ccTweaked = "1.113.1"
 cucumber = "1.21.1-8.0.16"
@@ -35,7 +37,8 @@ jech = "4.5.22"
 [libraries]
 jei-common-api      = { module = "mezz.jei:jei-1.21.1-common-api", version.ref = "jei" }
 jei-neoforge-api    = { module = "mezz.jei:jei-1.21.1-neoforge-api", version.ref = "jei" }
-jei-neoforge-impl    = { module = "mezz.jei:jei-1.21.1-neoforge", version.ref = "jei" }
+jei-neoforge-impl   = { module = "mezz.jei:jei-1.21.1-neoforge", version.ref = "jei" }
+ae2_jei             = { module = "curse.maven:ae2-jei-integration-1074338", version.ref = "ae2_jei" }
 emi                 = { module = "dev.emi:emi-neoforge", version.ref = "emi" }
 jer                 = { module = "maven.modrinth:just-enough-resources-jer", version.ref = "jer" }
 
@@ -44,6 +47,7 @@ cc-tweaked-forge-api  = { module = "cc.tweaked:cc-tweaked-1.21.1-forge-api", ver
 cc-tweaked-forge-impl = { module = "cc.tweaked:cc-tweaked-1.21.1-forge", version.ref = "ccTweaked" }
 
 mekanism            = { module = "mekanism:Mekanism", version.ref = "mekanism" }
+ae2                 = { module = "org.appliedenergistics:appliedenergistics2", version.ref = "ae2" }
 shimmer             = { module = "com.lowdragmc.shimmer:Shimmer-forge", version.ref = "shimmer" }
 crt                 = { module = "com.blamejared.crafttweaker:CraftTweaker-neoforge-1.21.1", version.ref = "crt" }
 cucumber            = { module = "com.blakebr0.cucumber:Cucumber", version.ref = "cucumber" }
@@ -51,7 +55,7 @@ mysticalagriculture = { module = "com.blakebr0.mysticalagriculture:MysticalAgric
 architectury        = { module = "dev.architectury:architectury-neoforge", version.ref = "architectury" }
 
 ftblibrary          = { module = "dev.ftb.mods:ftb-library-neoforge", version.ref = "ftblibrary" }
-ftbultimine            = { module = "dev.ftb.mods:ftb-ultimine-neoforge", version.ref = "ftbultimine" }
+ftbultimine         = { module = "dev.ftb.mods:ftb-ultimine-neoforge", version.ref = "ftbultimine" }
 
 jade                = { module = "maven.modrinth:jade", version.ref = "jade" }
 sodium              = { module = "maven.modrinth:sodium", version.ref = "sodium" }
