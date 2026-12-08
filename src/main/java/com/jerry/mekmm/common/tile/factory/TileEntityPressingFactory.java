@@ -107,7 +107,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
     protected boolean isCachedRecipeValid(@Nullable CachedRecipe<TripleItemToItemRecipe> cached, @NotNull ItemStack stack) {
         if (cached != null) {
             TripleItemToItemRecipe cachedRecipe = cached.getRecipe();
-            return cachedRecipe.getFirstInput().testType(stack) && (secondarySlot.isEmpty() || cachedRecipe.getSecondInput().testType(secondarySlot.getStack())) && (tertiarySlot.isEmpty() || cachedRecipe.getThirdInput().testType(tertiarySlot.getStack()));
+            return cachedRecipe.testInputTypes(stack, secondarySlot.getStack(), tertiarySlot.getStack());
         }
         return false;
     }
@@ -119,7 +119,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
 
     @Override
     protected int getNeededInput(TripleItemToItemRecipe recipe, ItemStack inputStack) {
-        return MathUtils.clampToInt(recipe.getFirstInput().getNeededAmount(inputStack));
+        return MathUtils.clampToInt(recipe.getNeededFirstInput(inputStack, tertiarySlot.getStack()));
     }
 
     @Override

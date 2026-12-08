@@ -1,6 +1,7 @@
 package com.jerry.mekmm.api.recipes.cache;
 
 import com.jerry.mekmm.api.recipes.TripleItemToItemRecipe;
+import com.jerry.mekmm.api.recipes.TripleItemToItemRecipe.InputOrder;
 
 import mekanism.api.annotations.NothingNullByDefault;
 import mekanism.api.functions.ConstantPredicates;
@@ -82,6 +83,16 @@ public class ThreeInputCachedRecipe<INPUT_A, INPUT_B, INPUT_C, OUTPUT, RECIPE ex
     @Override
     protected void calculateOperationsThisTick(OperationTracker tracker) {
         super.calculateOperationsThisTick(tracker);
+        calculateInputOperations(tracker);
+    }
+
+    /**
+     * Matches the physical input handlers to their ingredients after the shared operation checks.
+     * Item-only recipes override this step to select an interchangeable first/third input orientation.
+     *
+     * @param tracker current processing limits and errors
+     */
+    protected void calculateInputOperations(OperationTracker tracker) {
         threeInputCalculateOperationsThisTick(tracker, primaryInputHandler, primaryInputSupplier, secondaryInputHandler, secondaryInputSupplier, tertiaryInputHandler,
                 tertiaryInputSupplier, inputsSetter, outputHandler, outputGetter, outputSetter, primaryEmptyCheck, secondaryInputEmptyCheck, tertiaryInputEmptyCheck);
     }
@@ -151,8 +162,36 @@ public class ThreeInputCachedRecipe<INPUT_A, INPUT_B, INPUT_C, OUTPUT, RECIPE ex
     public static <RECIPE extends TripleItemToItemRecipe> ThreeInputCachedRecipe<ItemStack, ItemStack, ItemStack, ItemStack, RECIPE> TripleItemToItem(RECIPE recipe, BooleanSupplier recheckAllErrors, IInputHandler<@NotNull ItemStack> primaryInputHandler,
                                                                                                                                                       IInputHandler<@NotNull ItemStack> secondaryInputHandler, IInputHandler<@NotNull ItemStack> tertiaryInputHandler,
                                                                                                                                                       IOutputHandler<@NotNull ItemStack> outputHandler) {
-        return new ThreeInputCachedRecipe<>(recipe, recheckAllErrors, primaryInputHandler, secondaryInputHandler, tertiaryInputHandler, outputHandler, recipe::getFirstInput,
-                recipe::getSecondInput, recipe::getThirdInput, recipe::getOutput, ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY,
-                ConstantPredicates.ITEM_EMPTY);
+        return new InterchangeableItemInputs<>(recipe, recheckAllErrors, primaryInputHandler, secondaryInputHandler, tertiaryInputHandler, outputHandler);
+    }
+
+    /** Keeps consumption attached to physical slots while presenting logical input order to recipe outputs. */
+    private static final class InterchangeableItemInputs<RECIPE extends TripleItemToItemRecipe> extends ThreeInputCachedRecipe<ItemStack, ItemStack, ItemStack, ItemStack, RECIPE> {
+
+        private InterchangeableItemInputs(RECIPE recipe, BooleanSupplier recheckAllErrors, IInputHandler<ItemStack> primaryInputHandler,
+                                          IInputHandler<ItemStack> secondaryInputHandler, IInputHandler<ItemStack> tertiaryInputHandler,
+                                          IOutputHandler<ItemStack> outputHandler) {
+            super(recipe, recheckAllErrors, primaryInputHandler, secondaryInputHandler, tertiaryInputHandler, outputHandler, recipe::getFirstInput,
+                    recipe::getSecondInput, recipe::getThirdInput, recipe::getOutput, ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY,
+                    ConstantPredicates.ITEM_EMPTY, ConstantPredicates.ITEM_EMPTY);
+        }
+
+        @Override
+        protected void calculateInputOperations(OperationTracker tracker) {
+            if (!tracker.shouldContinueChecking()) {
+                return;
+            }
+            InputOrder order = recipe.getInputOrder(primaryInputHandler.getInput(), tertiaryInputHandler.getInput());
+            if (order == InputOrder.NONE) {
+                tracker.mismatchedRecipe();
+                return;
+            }
+            boolean swapped = order == InputOrder.SWAPPED;
+            threeInputCalculateOperationsThisTick(tracker, primaryInputHandler, swapped ? recipe::getThirdInput : recipe::getFirstInput,
+                    secondaryInputHandler, recipe::getSecondInput, tertiaryInputHandler, swapped ? recipe::getFirstInput : recipe::getThirdInput,
+                    inputsSetter, outputHandler,
+                    (first, second, third) -> swapped ? recipe.getOutput(third, second, first) : recipe.getOutput(first, second, third),
+                    outputSetter, primaryEmptyCheck, secondaryInputEmptyCheck, tertiaryInputEmptyCheck);
+        }
     }
 }
