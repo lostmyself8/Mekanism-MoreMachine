@@ -16,6 +16,7 @@ public class ComputerMethodRegistry_mekmm implements IComputerMethodRegistry {
     public void register() {
         FactoryRegistry.register(TileEntityMoreMachineFactory.class, TileEntityMoreMachineFactory$ComputerHandler::new, TileEntityUpdateable.class, CapabilityTileEntity.class, TileEntityMekanism.class, TileEntityConfigurableMachine.class);
         FactoryRegistry.register(TileEntityPlantingFactory.class, TileEntityPlantingFactory$ComputerHandler::new, TileEntityUpdateable.class, CapabilityTileEntity.class, TileEntityMekanism.class, TileEntityConfigurableMachine.class, TileEntityMoreMachineFactory.class);
+        FactoryRegistry.register(TileEntityPressingFactory.class, TileEntityPressingFactory$ComputerHandler::new, TileEntityUpdateable.class, CapabilityTileEntity.class, TileEntityMekanism.class, TileEntityConfigurableMachine.class, TileEntityMoreMachineFactory.class, TileEntityMoreMachineItemToItemFactory.class);
         FactoryRegistry.register(TileEntityReplicatingFactory.class, TileEntityReplicatingFactory$ComputerHandler::new, TileEntityUpdateable.class, CapabilityTileEntity.class, TileEntityMekanism.class, TileEntityConfigurableMachine.class, TileEntityMoreMachineFactory.class, TileEntityMoreMachineItemToItemFactory.class);
         FactoryRegistry.register(TileEntityStampingFactory.class, TileEntityStampingFactory$ComputerHandler::new, TileEntityUpdateable.class, CapabilityTileEntity.class, TileEntityMekanism.class, TileEntityConfigurableMachine.class, TileEntityMoreMachineFactory.class, TileEntityMoreMachineItemToItemFactory.class);
 
