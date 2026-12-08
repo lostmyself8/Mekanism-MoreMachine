@@ -14,6 +14,7 @@ import com.jerry.mekmm.common.config.MoreMachineConfig;
 import com.jerry.mekmm.common.integration.MoreMachineHooks;
 import com.jerry.mekmm.common.integration.ultimine.UltimineCompat;
 import com.jerry.mekmm.common.network.MoreMachinePacketHandler;
+import com.jerry.mekmm.common.recipe.MoreMachineRecipeType;
 import com.jerry.mekmm.common.registries.*;
 
 import mekanism.common.Mekanism;
@@ -66,6 +67,7 @@ public class Mekmm implements IModModule {
         versionNumber = new Version(modContainer);
 
         // MoreMachine相关的注册
+        MoreMachineRecipeType.register();
         MoreMachineConfig.registerConfigs(modContainer);
         MoreMachineItems.MM_ITEMS.register(modEventBus);
         MoreMachineBlocks.MM_BLOCKS.register(modEventBus);
