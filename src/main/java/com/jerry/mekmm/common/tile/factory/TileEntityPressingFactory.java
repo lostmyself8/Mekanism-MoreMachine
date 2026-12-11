@@ -47,7 +47,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
             RecipeError.NOT_ENOUGH_ENERGY,
-            TileEntityPresser.NOT_ENOUGH_PRIMARY_INPUT_ERROR,
+            RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_SECONDARY_INPUT,
             TileEntityPresser.NOT_ENOUGH_TERTIARY_INPUT_ERROR,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,

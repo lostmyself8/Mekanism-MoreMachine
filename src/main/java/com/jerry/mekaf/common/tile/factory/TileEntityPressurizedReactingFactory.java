@@ -55,6 +55,7 @@ import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.component.config.slot.ChemicalSlotInfo;
 import mekanism.common.tile.interfaces.IHasDumpButton;
+import mekanism.common.tile.machine.TileEntityPressurizedReactionChamber;
 import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 
@@ -82,24 +83,22 @@ public class TileEntityPressurizedReactingFactory extends TileEntityAdvancedFact
                                                   ItemFluidChemicalRecipeLookupHandler<PressurizedReactionRecipe> {
 
     public static final RecipeError NOT_ENOUGH_ITEM_INPUT_ERROR = RecipeError.create();
-    public static final RecipeError NOT_ENOUGH_FLUID_INPUT_ERROR = RecipeError.create();
-    public static final RecipeError NOT_ENOUGH_CHEMICAL_INPUT_ERROR = RecipeError.create();
     public static final RecipeError NOT_ENOUGH_SPACE_ITEM_OUTPUT_ERROR = RecipeError.create();
     public static final RecipeError NOT_ENOUGH_SPACE_GAS_OUTPUT_ERROR = RecipeError.create();
     // 单个槽位报错，例如输入槽和输出槽
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
             RecipeError.NOT_ENOUGH_ENERGY,
             NOT_ENOUGH_ITEM_INPUT_ERROR,
-            NOT_ENOUGH_FLUID_INPUT_ERROR,
-            NOT_ENOUGH_CHEMICAL_INPUT_ERROR,
+            TileEntityPressurizedReactionChamber.NOT_ENOUGH_FLUID_INPUT_ERROR,
+            TileEntityPressurizedReactionChamber.NOT_ENOUGH_CHEMICAL_INPUT_ERROR,
             NOT_ENOUGH_SPACE_ITEM_OUTPUT_ERROR,
             NOT_ENOUGH_SPACE_GAS_OUTPUT_ERROR,
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
     // GLOBAL对应要统一处理的错误例如这里的输出储罐，在监听时应该用GLOBAL声明的Error才能正常报错
     private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(
             RecipeError.NOT_ENOUGH_ENERGY,
-            NOT_ENOUGH_FLUID_INPUT_ERROR,
-            NOT_ENOUGH_CHEMICAL_INPUT_ERROR,
+            TileEntityPressurizedReactionChamber.NOT_ENOUGH_FLUID_INPUT_ERROR,
+            TileEntityPressurizedReactionChamber.NOT_ENOUGH_CHEMICAL_INPUT_ERROR,
             NOT_ENOUGH_SPACE_GAS_OUTPUT_ERROR);
 
     private static final int BASE_DURATION = 5 * SharedConstants.TICKS_PER_SECOND;
@@ -163,8 +162,8 @@ public class TileEntityPressurizedReactingFactory extends TileEntityAdvancedFact
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
                 .setCanTankEject(tank -> tank != inputChemicalTank);
 
-        fluidInputHandler = InputHelper.getInputHandler(inputFluidTank, NOT_ENOUGH_FLUID_INPUT_ERROR);
-        chemicalInputHandler = InputHelper.getInputHandler(inputChemicalTank, NOT_ENOUGH_CHEMICAL_INPUT_ERROR);
+        fluidInputHandler = InputHelper.getInputHandler(inputFluidTank, TileEntityPressurizedReactionChamber.NOT_ENOUGH_FLUID_INPUT_ERROR);
+        chemicalInputHandler = InputHelper.getInputHandler(inputChemicalTank, TileEntityPressurizedReactionChamber.NOT_ENOUGH_CHEMICAL_INPUT_ERROR);
     }
 
     @Override

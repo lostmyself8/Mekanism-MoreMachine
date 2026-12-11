@@ -31,7 +31,7 @@ import mekanism.common.inventory.container.slot.ContainerSlotType;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
 import mekanism.common.inventory.slot.InputInventorySlot;
 import mekanism.common.inventory.slot.OutputInventorySlot;
-import mekanism.common.inventory.warning.WarningTracker;
+import mekanism.common.inventory.warning.WarningTracker.WarningType;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.IMekanismRecipeTypeProvider;
 import mekanism.common.tile.component.TileComponentEjector;
@@ -56,12 +56,11 @@ import java.util.List;
 
 public class TileEntityPresser extends TileEntityProgressMachine<TripleItemToItemRecipe> implements TripleItemRecipeLookupHandler<TripleItemToItemRecipe> {
 
-    public static final RecipeError NOT_ENOUGH_PRIMARY_INPUT_ERROR = RecipeError.create();
     public static final RecipeError NOT_ENOUGH_TERTIARY_INPUT_ERROR = RecipeError.create();
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
             RecipeError.NOT_ENOUGH_ENERGY,
-            NOT_ENOUGH_PRIMARY_INPUT_ERROR,
+            RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_SECONDARY_INPUT,
             NOT_ENOUGH_TERTIARY_INPUT_ERROR,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
@@ -102,7 +101,7 @@ public class TileEntityPresser extends TileEntityProgressMachine<TripleItemToIte
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM);
 
-        primaryInputHandler = InputHelper.getInputHandler(primaryItemInputSlot, NOT_ENOUGH_PRIMARY_INPUT_ERROR);
+        primaryInputHandler = InputHelper.getInputHandler(primaryItemInputSlot, RecipeError.NOT_ENOUGH_INPUT);
         secondaryInputHandler = InputHelper.getInputHandler(secondaryItemInputSlot, RecipeError.NOT_ENOUGH_SECONDARY_INPUT);
         tertiaryInputHandler = InputHelper.getInputHandler(tertiaryItemInputSlot, NOT_ENOUGH_TERTIARY_INPUT_ERROR);
         outputHandler = OutputHelper.getOutputHandler(outputSlot, RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
@@ -121,13 +120,13 @@ public class TileEntityPresser extends TileEntityProgressMachine<TripleItemToIte
     protected IInventorySlotHolder getInitialInventory(IContentsListener listener, IContentsListener recipeCacheListener, IContentsListener recipeCacheUnpauseListener) {
         InventorySlotHelper builder = InventorySlotHelper.forSideWithConfig(this);
         builder.addSlot(primaryItemInputSlot = InputInventorySlot.at(item -> containsRecipeABC(item, secondaryItemInputSlot.getStack(), tertiaryItemInputSlot.getStack()), this::containsRecipeA, recipeCacheListener,
-                64, 16)).tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, getWarningCheck(NOT_ENOUGH_PRIMARY_INPUT_ERROR)));
+                64, 16)).tracksWarnings(slot -> slot.warning(WarningType.NO_MATCHING_RECIPE, getWarningCheck(RecipeError.NOT_ENOUGH_INPUT)));
         builder.addSlot(secondaryItemInputSlot = InputInventorySlot.at(item -> containsRecipeBAC(primaryItemInputSlot.getStack(), item, tertiaryItemInputSlot.getStack()), this::containsRecipeB, recipeCacheListener,
-                64, 35)).tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, getWarningCheck(RecipeError.NOT_ENOUGH_SECONDARY_INPUT)));
+                64, 35)).tracksWarnings(slot -> slot.warning(WarningType.NO_MATCHING_RECIPE, getWarningCheck(RecipeError.NOT_ENOUGH_SECONDARY_INPUT)));
         builder.addSlot(tertiaryItemInputSlot = InputInventorySlot.at(item -> containsRecipeCAB(primaryItemInputSlot.getStack(), secondaryItemInputSlot.getStack(), item), this::containsRecipeC, recipeCacheListener,
-                64, 54)).tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_MATCHING_RECIPE, getWarningCheck(NOT_ENOUGH_TERTIARY_INPUT_ERROR)));
+                64, 54)).tracksWarnings(slot -> slot.warning(WarningType.NO_MATCHING_RECIPE, getWarningCheck(NOT_ENOUGH_TERTIARY_INPUT_ERROR)));
         builder.addSlot(outputSlot = OutputInventorySlot.at(recipeCacheUnpauseListener, 116, 35))
-                .tracksWarnings(slot -> slot.warning(WarningTracker.WarningType.NO_SPACE_IN_OUTPUT, getWarningCheck(RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
+                .tracksWarnings(slot -> slot.warning(WarningType.NO_SPACE_IN_OUTPUT, getWarningCheck(RecipeError.NOT_ENOUGH_OUTPUT_SPACE)));
         builder.addSlot(energySlot = EnergyInventorySlot.fillOrConvert(energyContainer, this::getLevel, listener, 41, 35));
         tertiaryItemInputSlot.setSlotType(ContainerSlotType.EXTRA);
         return builder.build();

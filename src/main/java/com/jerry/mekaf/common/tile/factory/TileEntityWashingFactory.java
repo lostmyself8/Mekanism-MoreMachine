@@ -74,6 +74,7 @@ public class TileEntityWashingFactory extends TileEntityChemicalToChemicalFactor
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
     private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(
             RecipeError.NOT_ENOUGH_ENERGY,
+            RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
             RecipeError.NOT_ENOUGH_SECONDARY_INPUT);
 
     @WrappingComputerMethod(wrapper = ComputerFluidTankWrapper.class,
