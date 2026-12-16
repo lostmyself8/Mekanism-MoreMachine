@@ -47,7 +47,6 @@ import mekanism.common.integration.computer.computercraft.ComputerConstants;
 import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.inventory.container.sync.SyncableBoolean;
 import mekanism.common.inventory.container.sync.SyncableFloatingLong;
-import mekanism.common.inventory.container.sync.SyncableInt;
 import mekanism.common.inventory.slot.EnergyInventorySlot;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.IRecipeLookupHandler;
@@ -62,6 +61,7 @@ import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.NBTUtils;
 import mekanism.common.util.UpgradeUtils;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntArrayTag;
@@ -76,7 +76,6 @@ import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import lombok.Getter;
-import lombok.Setter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -88,7 +87,7 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
     /**
      * How many ticks it takes, by default, to run an operation.
      */
-    protected static final int BASE_TICKS_REQUIRED = 200;
+    protected static final int BASE_TICKS_REQUIRED = 10 * SharedConstants.TICKS_PER_SECOND;
 
     protected FactoryRecipeCacheLookupMonitor<RECIPE>[] recipeCacheLookupMonitors;
     protected BooleanSupplier[] recheckAllRecipeErrors;
@@ -102,11 +101,9 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
      * An int[] used to track all current operations' progress.
      */
     public final int[] progress;
-    /**
-     * How many ticks it takes, with upgrades, to run an operation
-     */
-    @Setter
-    private int ticksRequired = 200;
+    // 加压反应工厂的各工序可以同时运行不同耗时的配方，速度升级始终以原配方耗时为基准。
+    private final int[] baseTicksRequired;
+    private final int[] ticksRequired;
     @Getter
     protected int baselineMaxOperations = 1;
     protected boolean sorting;
@@ -119,6 +116,7 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
     @NotNull
     protected final AdvancedFactoryType type;
 
+    @Getter
     protected AdvancedFactoryEnergyContainer energyContainer;
 
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getEnergyItem", docPlaceholder = "energy slot")
@@ -147,6 +145,9 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
 
         progress = new int[tier.processes];
+        baseTicksRequired = new int[tier.processes];
+        Arrays.fill(baseTicksRequired, getBaseTicksRequired());
+        ticksRequired = baseTicksRequired.clone();
         activeStates = new boolean[tier.processes];
         recheckAllRecipeErrors = new BooleanSupplier[tier.processes];
         for (int i = 0; i < recheckAllRecipeErrors.length; i++) {
@@ -382,7 +383,7 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
     }
 
     public double getScaledProgress(int i, int process) {
-        return (double) getProgress(process) * i / ticksRequired;
+        return (double) getProgress(process) * i / getTicksRequired(process);
     }
 
     public void toggleSorting() {
@@ -403,7 +404,21 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
 
     @ComputerMethod(methodDescription = "Total number of ticks it takes currently for the recipe to complete")
     public int getTicksRequired() {
-        return ticksRequired;
+        return getTicksRequired(0);
+    }
+
+    @ComputerMethod(methodDescription = "Total number of ticks currently required to complete the recipe for the specified process (zero indexed)")
+    public int getTicksRequired(int process) {
+        return ticksRequired[process];
+    }
+
+    public int getBaseTicksRequired() {
+        return BASE_TICKS_REQUIRED;
+    }
+
+    protected final void setBaseTicksRequired(int process, int duration) {
+        baseTicksRequired[process] = duration;
+        ticksRequired[process] = MekanismUtils.getTicks(this, duration);
     }
 
     @Override
@@ -447,7 +462,9 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
     public void recalculateUpgrades(Upgrade upgrade) {
         super.recalculateUpgrades(upgrade);
         if (upgrade == Upgrade.SPEED) {
-            ticksRequired = MekanismUtils.getTicks(this, BASE_TICKS_REQUIRED);
+            for (int i = 0; i < tier.processes; i++) {
+                ticksRequired[i] = MekanismUtils.getTicks(this, baseTicksRequired[i]);
+            }
             baselineMaxOperations = (int) Math.pow(2, upgradeComponent.getUpgrades(Upgrade.SPEED));
         }
     }
@@ -479,10 +496,6 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
         return false;
     }
 
-    public AdvancedFactoryEnergyContainer getEnergyContainer() {
-        return energyContainer;
-    }
-
     @Override
     public void addContainerTrackers(MekanismContainer container) {
         super.addContainerTrackers(container);
@@ -490,7 +503,7 @@ public abstract class TileEntityAdvancedFactoryBase<RECIPE extends MekanismRecip
         errorTracker.track(container);
         container.track(SyncableFloatingLong.create(this::getLastUsage, value -> lastUsage = value));
         container.track(SyncableBoolean.create(this::isSorting, value -> sorting = value));
-        container.track(SyncableInt.create(this::getTicksRequired, value -> ticksRequired = value));
+        container.trackArray(ticksRequired);
     }
 
     protected abstract void sortInventoryOrTank();

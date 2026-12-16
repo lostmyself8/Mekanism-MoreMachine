@@ -55,7 +55,7 @@ public class TileEntityWirelessChargingStation extends TileEntityConfigurableMac
 
     @Getter
     @WrappingComputerMethod(wrapper = ComputerEnergyContainerWrapper.class,
-                            methodNames = { "getEnergy", "getEnergyCapacity", "getEnergyNeeded", "getEnergyFilledPercentage" },
+                            methodNames = "getEnergyCapacity",
                             docPlaceholder = "energy container")
     private MachineEnergyContainer<TileEntityWirelessChargingStation> energyContainer;
 

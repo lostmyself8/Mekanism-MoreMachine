@@ -5,15 +5,11 @@ import com.jerry.mekaf.common.upgrade.ItemGasToMergedUpgradeData;
 
 import mekanism.api.IContentsListener;
 import mekanism.api.Upgrade;
-import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.chemical.ChemicalTankBuilder;
 import mekanism.api.chemical.gas.Gas;
 import mekanism.api.chemical.gas.GasStack;
 import mekanism.api.chemical.gas.IGasTank;
-import mekanism.api.chemical.infuse.InfusionStack;
 import mekanism.api.chemical.merged.MergedChemicalTank;
-import mekanism.api.chemical.pigment.PigmentStack;
-import mekanism.api.chemical.slurry.SlurryStack;
 import mekanism.api.math.MathUtils;
 import mekanism.api.providers.IBlockProvider;
 import mekanism.api.recipes.ChemicalDissolutionRecipe;
@@ -41,6 +37,7 @@ import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.StatUtils;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -127,24 +124,16 @@ public class TileEntityDissolvingFactory extends TileEntityItemToMergedFactory<C
 
     @Override
     protected boolean isCachedRecipeValid(@Nullable CachedRecipe<ChemicalDissolutionRecipe> cached, @NotNull ItemStack stack) {
-        return cached != null && cached.getRecipe().getItemInput().testType(stack);
+        return cached != null && cached.getRecipe().getItemInput().testType(stack) &&
+                (injectTank.isEmpty() || cached.getRecipe().getGasInput().testType(injectTank.getStack()));
     }
 
     @Override
     protected @Nullable ChemicalDissolutionRecipe findRecipe(int process, @NotNull ItemStack fallbackInput, @NotNull MergedChemicalTank outputTanks) {
-        return getRecipeType().getInputCache().findTypeBasedRecipe(level, fallbackInput, injectTank.getStack(), recipe -> {
-            ChemicalStack<?> stack = recipe.getOutput(fallbackInput, injectTank.getStack()).getChemicalStack();
-            if (stack instanceof GasStack output) {
-                return output.isTypeEqual(output);
-            } else if (stack instanceof InfusionStack output) {
-                return output.isTypeEqual(output);
-            } else if (stack instanceof PigmentStack output) {
-                return output.isTypeEqual(output);
-            } else if (stack instanceof SlurryStack output) {
-                return output.isTypeEqual(output);
-            }
-            return false;
-        });
+        GasStack gas = injectTank.getStack();
+        MergedChemicalTank.Current current = outputTanks.getCurrent();
+        return getRecipeType().getInputCache().findTypeBasedRecipe(level, fallbackInput, gas, recipe -> current == MergedChemicalTank.Current.EMPTY ||
+                outputTanks.getTankFromCurrent(current).getStack().getType() == recipe.getOutput(fallbackInput, gas).getChemicalStack().getType());
     }
 
     @Override
@@ -177,6 +166,11 @@ public class TileEntityDissolvingFactory extends TileEntityItemToMergedFactory<C
                 .setRequiredTicks(this::getTicksRequired)
                 .setOnFinish(this::markForSave)
                 .setOperatingTicksChanged(operatingTicks -> progress[cacheIndex] = operatingTicks);
+    }
+
+    @Override
+    public int getBaseTicksRequired() {
+        return 5 * SharedConstants.TICKS_PER_SECOND;
     }
 
     @Override

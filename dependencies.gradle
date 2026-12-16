@@ -29,6 +29,9 @@ dependencies {
     modCompileOnly(forge.architectury)
     modCompileOnly(forge.kubejs)
 
+    // AE2
+    modCompileOnly(forge.ae2)
+
     // mysticalAgriculture
     modCompileOnly(forge.mysticalagriculture)
 
@@ -60,6 +63,9 @@ dependencies {
     modLocalRuntime(forge.rhino)
     modLocalRuntime(forge.architectury)
     modLocalRuntime(forge.kubejs)
+
+    // AE2
+    modLocalRuntime(forge.ae2)
 
     // mysticalAgriculture
     modLocalRuntime(forge.cucumber)

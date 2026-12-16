@@ -4,6 +4,7 @@ import com.jerry.mekmm.Mekmm;
 
 import mekanism.common.integration.computer.FactoryRegistry;
 import mekanism.common.integration.computer.IComputerMethodRegistry;
+import mekanism.common.tile.base.TileEntityMekanism;
 
 import com.jerry.meklg.common.tile.TileEntityLargeGasBurningGenerator;
 import com.jerry.meklg.common.tile.TileEntityLargeGasBurningGenerator$ComputerHandler;
@@ -19,10 +20,10 @@ public class ComputerMethodRegistry_meklg implements IComputerMethodRegistry {
     @Override
     public void register() {
         if (Mekmm.hooks.MGLoaded) {
-            FactoryRegistry.register(TileEntityLargeGasBurningGenerator.class, TileEntityLargeGasBurningGenerator$ComputerHandler::new);
-            FactoryRegistry.register(TileEntityLargeHeatGenerator.class, TileEntityLargeHeatGenerator$ComputerHandler::new);
-            FactoryRegistry.register(TileEntityLargeWindGenerator.class, TileEntityLargeWindGenerator$ComputerHandler::new);
-            FactoryRegistry.register(TileEntityMoreGenerator.class, TileEntityMoreGenerator$ComputerHandler::new);
+            FactoryRegistry.register(TileEntityLargeGasBurningGenerator.class, TileEntityLargeGasBurningGenerator$ComputerHandler::new, TileEntityMoreGenerator.class, TileEntityMekanism.class);
+            FactoryRegistry.register(TileEntityLargeHeatGenerator.class, TileEntityLargeHeatGenerator$ComputerHandler::new, TileEntityMoreGenerator.class, TileEntityMekanism.class);
+            FactoryRegistry.register(TileEntityLargeWindGenerator.class, TileEntityLargeWindGenerator$ComputerHandler::new, TileEntityMoreGenerator.class, TileEntityMekanism.class);
+            FactoryRegistry.register(TileEntityMoreGenerator.class, TileEntityMoreGenerator$ComputerHandler::new, TileEntityMekanism.class);
         }
     }
 }

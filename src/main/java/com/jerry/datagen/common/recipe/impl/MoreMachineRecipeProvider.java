@@ -7,7 +7,6 @@ import com.jerry.datagen.common.recipe.builder.MoreMachineDataShapedRecipeBuilde
 import com.jerry.datagen.common.recipe.compat.EMAdvancedFactoryRecipeProvider;
 import com.jerry.datagen.common.recipe.compat.EMMoreMachineFactoryRecipeProvider;
 import com.jerry.datagen.common.recipe.compat.IERecipeProvider;
-import com.jerry.datagen.common.recipe.compat.MysticalRecipeProvider;
 import com.jerry.datagen.common.recipe.pattern.Pattern;
 import com.jerry.datagen.common.recipe.pattern.RecipePattern;
 
@@ -70,7 +69,6 @@ public class MoreMachineRecipeProvider extends BaseRecipeProvider {
         super(output, existingFileHelper, Mekmm.MOD_ID);
 
         // Mod Compat Recipe providers
-        checkCompat("mysticalagriculture", MysticalRecipeProvider::new);
         checkCompat("immersiveengineering", IERecipeProvider::new);
         checkCompat("evolvedmekanism", EMAdvancedFactoryRecipeProvider::new);
         checkCompat("evolvedmekanism", EMMoreMachineFactoryRecipeProvider::new);
@@ -162,6 +160,17 @@ public class MoreMachineRecipeProvider extends BaseRecipeProvider {
                 .key(Pattern.STEEL, MekanismTags.Items.INGOTS_STEEL)
                 .key(Pattern.STEEL_CASING, MekanismBlocks.STEEL_CASING)
                 .build(consumer, Mekmm.rl("cnc_rolling_mill"));
+        // 压制机
+        MoreMachineDataShapedRecipeBuilder.shapedRecipe(MoreMachineBlocks.PRESSER)
+                .pattern(RecipePattern.createPattern(
+                        RecipePattern.TripleLine.of(Pattern.ALLOY, Pattern.CONSTANT, Pattern.ALLOY),
+                        RecipePattern.TripleLine.of(Pattern.CIRCUIT, Pattern.MACHINE, Pattern.CIRCUIT),
+                        RecipePattern.TripleLine.of(Pattern.ALLOY, Pattern.CONSTANT, Pattern.ALLOY)))
+                .key(Pattern.ALLOY, MekanismTags.Items.ALLOYS_REINFORCED)
+                .key(Pattern.CIRCUIT, MekanismTags.Items.CIRCUITS_ELITE)
+                .key(Pattern.CONSTANT, Ingredient.of(Items.PISTON, Items.STICKY_PISTON))
+                .key(Pattern.MACHINE, MoreMachineBlocks.CNC_STAMPER)
+                .build(consumer, Mekmm.rl("presser"));
     }
 
     private void addGearModuleRecipes(Consumer<FinishedRecipe> consumer) {}

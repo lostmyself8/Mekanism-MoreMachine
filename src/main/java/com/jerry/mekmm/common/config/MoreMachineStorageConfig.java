@@ -16,6 +16,7 @@ public class MoreMachineStorageConfig extends BaseMekanismConfig {
     public final CachedFloatingLongValue cnc_stamper;
     public final CachedFloatingLongValue cnc_lathe;
     public final CachedFloatingLongValue cnc_rollingMill;
+    public final CachedFloatingLongValue presser;
     public final CachedFloatingLongValue itemReplicator;
     public final CachedFloatingLongValue fluidReplicator;
     public final CachedFloatingLongValue ambientGasCollector;
@@ -38,6 +39,7 @@ public class MoreMachineStorageConfig extends BaseMekanismConfig {
         cnc_stamper = CachedFloatingLongValue.define(this, builder, "Base energy storage (Joules).", "cnc_stamper", FloatingLong.createConst(20_000L));
         cnc_lathe = CachedFloatingLongValue.define(this, builder, "Base energy storage (Joules).", "cnc_lathe", FloatingLong.createConst(20_000L));
         cnc_rollingMill = CachedFloatingLongValue.define(this, builder, "Base energy storage (Joules).", "cnc_rollingMill", FloatingLong.createConst(20_000L));
+        presser = CachedFloatingLongValue.define(this, builder, "Base energy storage (Joules).", "presser", FloatingLong.createConst(20_000L));
         ambientGasCollector = CachedFloatingLongValue.define(this, builder, "Base energy storage (Joules).", "ambientGasCollector", FloatingLong.createConst(40_000L));
         wirelessChargingStation = CachedFloatingLongValue.define(this, builder, "Base energy storage (Joules).", "wirelessChargingStation", FloatingLong.createConst(10_000_000L));
 

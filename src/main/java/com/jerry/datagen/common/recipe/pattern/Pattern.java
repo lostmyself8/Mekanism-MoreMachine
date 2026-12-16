@@ -17,6 +17,7 @@ public class Pattern {
     public static final char HDPE_CHAR = 'H';
     public static final char INGOT = 'I';
     public static final char LITHIUM = 'L';
+    public static final char MACHINE = 'M';
     public static final char NUGGET = 'N';
     public static final char OSMIUM = 'O', OTHER = 'O';
     public static final char PREVIOUS = 'P', PLASTIC = 'P';

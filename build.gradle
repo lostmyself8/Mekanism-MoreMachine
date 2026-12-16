@@ -1,3 +1,5 @@
+import net.neoforged.moddevgradle.dsl.ModModel
+
 plugins {
     id 'java-library'
     id 'eclipse'
@@ -28,7 +30,7 @@ sourceSets {
     }
 
     test {
-        compileClasspath += main.output
+        compileClasspath += main.output + main.compileClasspath
         runtimeClasspath += main.output + main.runtimeClasspath
     }
 
@@ -85,6 +87,19 @@ apply from: "$rootDir/dependencies.gradle"
 apply from: "$rootDir/gradle/scripts/resources.gradle"
 apply from: "$rootDir/gradle/scripts/publishing.gradle"
 apply from: "$rootDir/gradle/scripts/spotless.gradle"
+
+// 仅在 GameTest 服向模组加入测试代码和配方，避免影响普通开发环境。
+legacyForge.runs.named('gameTestServer') {
+    def gameTestMod = project.objects.newInstance(ModModel, project.mod_id)
+    gameTestMod.modSourceSets.addAll(legacyForge.mods.getByName(project.mod_id).modSourceSets)
+    gameTestMod.sourceSet(sourceSets.test)
+    loadedMods.set([gameTestMod])
+}
+
+// Forge GameTest 由 runGameTestServer 执行，普通测试只扫描其余测试类。
+tasks.named('test', Test) {
+    exclude '**/*GameTest.class', '**/*GameTest$*.class'
+}
 
 generateModMetadata.doFirst {
     mkdir('run/client')

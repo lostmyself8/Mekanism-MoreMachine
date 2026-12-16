@@ -33,7 +33,6 @@ import mekanism.common.capabilities.holder.slot.InventorySlotHelper;
 import mekanism.common.inventory.warning.WarningTracker;
 import mekanism.common.lib.inventory.HashedItem;
 import mekanism.common.lib.transmitter.TransmissionType;
-import mekanism.common.tile.base.SubstanceType;
 import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
@@ -128,13 +127,12 @@ public abstract class TileEntityItemToMergedFactory<RECIPE extends MekanismRecip
         // 在初始化所有储罐之前
         outputTank = new MergedChemicalTank[tier.processes];
         mergedOutputHandlers = new BoxedChemicalOutputHandler[tier.processes];
-        IContentsListener saveOnlyListener = this::markForSave;
         for (int i = 0; i < tier.processes; i++) {
             outputTank[i] = MergedChemicalTank.create(
-                    ChemicalTankBuilder.GAS.output(MAX_CHEMICAL * tier.processes, getListener(SubstanceType.GAS, saveOnlyListener)),
-                    ChemicalTankBuilder.INFUSION.output(MAX_CHEMICAL * tier.processes, getListener(SubstanceType.INFUSION, saveOnlyListener)),
-                    ChemicalTankBuilder.PIGMENT.output(MAX_CHEMICAL * tier.processes, getListener(SubstanceType.PIGMENT, saveOnlyListener)),
-                    ChemicalTankBuilder.SLURRY.output(MAX_CHEMICAL * tier.processes, getListener(SubstanceType.SLURRY, saveOnlyListener)));
+                    ChemicalTankBuilder.GAS.output(MAX_CHEMICAL * tier.processes, recipeCacheLookupMonitors[i]),
+                    ChemicalTankBuilder.INFUSION.output(MAX_CHEMICAL * tier.processes, recipeCacheLookupMonitors[i]),
+                    ChemicalTankBuilder.PIGMENT.output(MAX_CHEMICAL * tier.processes, recipeCacheLookupMonitors[i]),
+                    ChemicalTankBuilder.SLURRY.output(MAX_CHEMICAL * tier.processes, recipeCacheLookupMonitors[i]));
             mergedOutputHandlers[i] = new BoxedChemicalOutputHandler(outputTank[i], CachedRecipe.OperationTracker.RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
         }
     }
@@ -143,7 +141,6 @@ public abstract class TileEntityItemToMergedFactory<RECIPE extends MekanismRecip
     protected void addGasTanks(ChemicalTankHelper<Gas, GasStack, IGasTank> builder, IContentsListener listener, IContentsListener updateSortingListener) {
         for (int i = 0; i < tier.processes; i++) {
             builder.addTank(outputTank[i].getGasTank());
-
         }
     }
 
@@ -181,15 +178,15 @@ public abstract class TileEntityItemToMergedFactory<RECIPE extends MekanismRecip
     }
 
     public boolean inputProducesOutput(int process, @NotNull ItemStack fallbackInput, @NotNull MergedChemicalTank outputTank, boolean updateCache) {
-        return outputTank.getAllTanks().isEmpty() || getRecipeForInput(process, fallbackInput, outputTank, updateCache) != null;
+        return outputTank.getCurrent() == MergedChemicalTank.Current.EMPTY || getRecipeForInput(process, fallbackInput, outputTank, updateCache) != null;
     }
 
     @Contract("null, _ -> false")
     protected abstract boolean isCachedRecipeValid(@Nullable CachedRecipe<RECIPE> cached, @NotNull ItemStack stack);
 
     @Nullable
-    protected RECIPE getRecipeForInput(int process, @NotNull ItemStack fallbackInput, @Nullable MergedChemicalTank outputTank, boolean updateCache) {
-        if (!CommonWorldTickHandler.flushTagAndRecipeCaches) {
+    protected RECIPE getRecipeForInput(int process, @NotNull ItemStack fallbackInput, @NotNull MergedChemicalTank outputTank, boolean updateCache) {
+        if (outputTank.getCurrent() == MergedChemicalTank.Current.EMPTY && !CommonWorldTickHandler.flushTagAndRecipeCaches) {
             // If our recipe caches are valid, grab our cached recipe and see if it is still valid
             CachedRecipe<RECIPE> cached = getCachedRecipe(process);
             if (cached != null && isCachedRecipeValid(cached, fallbackInput)) {
@@ -263,6 +260,9 @@ public abstract class TileEntityItemToMergedFactory<RECIPE extends MekanismRecip
                 emptyProcesses.add(processInfo);
             } else {
                 ItemStack inputStack = inputSlot.getStack();
+                if (!inputProducesOutput(processInfo.process(), inputStack, processInfo.outputTank(), false)) {
+                    continue;
+                }
                 HashedItem item = HashedItem.raw(inputStack);
                 ItemToFourMergedRecipeProcessInfo recipeProcessInfo = processes.computeIfAbsent(item, i -> new ItemToFourMergedRecipeProcessInfo());
                 recipeProcessInfo.processes.add(processInfo);
