@@ -27,12 +27,15 @@ public class MoreMachineOutputHelper {
 
             @Override
             public void handleOutput(ChanceOutput toOutput, int operations) {
-                ItemStack chanceOutput = toOutput.getChanceOutput();
+                ItemStack chanceOutput = toOutput.getMaxChanceOutput();
+                int scaledAmount = 0;
                 for (int i = 0; i < operations; i++) {
-                    MoreMachineOutputHelper.handleOutput(chanceSlot, chanceOutput, operations);
-                    if (i < operations - 1) {
-                        chanceOutput = toOutput.nextChanceOutput();
-                    }
+
+                    ItemStack nextOutput = toOutput.nextChanceOutput();
+                    scaledAmount += nextOutput.getCount();
+                }
+                if (scaledAmount > 0) {
+                    MoreMachineOutputHelper.handleOutput(chanceSlot, chanceOutput.copyWithCount(scaledAmount), 1);
                 }
             }
 
