@@ -14,4 +14,7 @@ public class MoreMachineSerializationConstants {
 
     // Recipe
     public static final String MOLD = "mold";
+    public static final String PRIMARY_INPUT = "primary_input";
+    public static final String SECONDARY_INPUT = "secondary_input";
+    public static final String TERTIARY_INPUT = "tertiary_input";
 }

@@ -12,6 +12,7 @@
     "MixinMekanismBlocks",
     "MixinRecipeCacheLookupMonitor",
     "MixinTileEntityMekanism",
+    "recipe.MekanismRecipeTypeInvoker",
     "recipe.MixinMekanismRecipeType",
     "tile.MixinTileEntityChemicalCrystallizer",
     "tile.MixinTileEntityChemicalDissolutionChamber",

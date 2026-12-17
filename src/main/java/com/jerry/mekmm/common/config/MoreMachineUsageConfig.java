@@ -16,6 +16,7 @@ public class MoreMachineUsageConfig extends BaseMekanismConfig {
     public final CachedFloatingLongValue cnc_stamper;
     public final CachedFloatingLongValue cnc_lathe;
     public final CachedFloatingLongValue cnc_rollingMill;
+    public final CachedFloatingLongValue presser;
     public final CachedFloatingLongValue itemReplicator;
     public final CachedFloatingLongValue fluidReplicator;
     public final CachedFloatingLongValue ambientGasCollector;
@@ -34,6 +35,7 @@ public class MoreMachineUsageConfig extends BaseMekanismConfig {
         cnc_stamper = CachedFloatingLongValue.define(this, builder, "Energy per operation tick (Joules).", "cnc_stamper", FloatingLong.createConst(50L));
         cnc_lathe = CachedFloatingLongValue.define(this, builder, "Energy per operation tick (Joules).", "cnc_lathe", FloatingLong.createConst(50L));
         cnc_rollingMill = CachedFloatingLongValue.define(this, builder, "Energy per operation tick (Joules).", "cnc_rollingMill", FloatingLong.createConst(50L));
+        presser = CachedFloatingLongValue.define(this, builder, "Energy per operation tick (Joules).", "presser", FloatingLong.createConst(50L));
         ambientGasCollector = CachedFloatingLongValue.define(this, builder, "Energy per operation tick (Joules).", "ambientGasCollector", FloatingLong.createConst(100L));
 
         builder.comment("Settings for configuring Replicator Energy Usage").push("replicator");

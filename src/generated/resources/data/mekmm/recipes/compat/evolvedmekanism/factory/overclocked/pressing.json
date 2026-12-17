@@ -1,0 +1,31 @@
+{
+  "type": "mekanism:mek_data",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "evolvedmekanism"
+    }
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:alloys/overclocked"
+    },
+    "C": {
+      "tag": "forge:circuits/overclocked"
+    },
+    "I": {
+      "tag": "forge:ingots/uranium"
+    },
+    "P": {
+      "item": "mekmm:ultimate_pressing_factory"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "item": "mekmm:overclocked_pressing_factory"
+  }
+}

@@ -51,6 +51,7 @@ import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -65,6 +66,7 @@ public class TileEntityWashingFactory extends TileEntitySlurryToSlurryFactory<Fl
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
     private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(
             RecipeError.NOT_ENOUGH_ENERGY,
+            RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE,
             RecipeError.NOT_ENOUGH_SECONDARY_INPUT);
     private static final int MAX_FLUID = 10_000;
 
@@ -89,7 +91,7 @@ public class TileEntityWashingFactory extends TileEntitySlurryToSlurryFactory<Fl
         ConfigInfo slurryConfig = configComponent.getConfig(TransmissionType.SLURRY);
         if (slurryConfig != null) {
             slurryConfig.addSlotInfo(DataType.INPUT, new ChemicalSlotInfo.SlurrySlotInfo(true, false, inputSlurryTanks));
-            List<ISlurryTank> ioTank = outputSlurryTanks;
+            List<ISlurryTank> ioTank = new ArrayList<>(outputSlurryTanks);
             ioTank.addAll(inputSlurryTanks);
             slurryConfig.addSlotInfo(DataType.INPUT_OUTPUT, new ChemicalSlotInfo.SlurrySlotInfo(true, true, ioTank));
         }
@@ -145,14 +147,15 @@ public class TileEntityWashingFactory extends TileEntitySlurryToSlurryFactory<Fl
 
     @Override
     protected boolean isCachedRecipeValid(@Nullable CachedRecipe<FluidSlurryToSlurryRecipe> cached, @NotNull SlurryStack stack) {
-        return false;
+        return cached != null && cached.getRecipe().getChemicalInput().testType(stack) &&
+                (fluidTank.isEmpty() || cached.getRecipe().getFluidInput().testType(fluidTank.getFluid()));
     }
 
     @Override
     protected @Nullable FluidSlurryToSlurryRecipe findRecipe(int process, @NotNull SlurryStack fallbackInput, @NotNull ISlurryTank outputTanks) {
         FluidStack inputA = fluidTank.getFluid();
         SlurryStack output = outputTanks.getStack();
-        return getRecipeType().getInputCache().findTypeBasedRecipe(level, inputA, fallbackInput, recipe -> output.isTypeEqual(recipe.getOutput(inputA, fallbackInput)));
+        return getRecipeType().getInputCache().findTypeBasedRecipe(level, inputA, fallbackInput, recipe -> output.isEmpty() || output.isTypeEqual(recipe.getOutput(inputA, fallbackInput)));
     }
 
     @Override
@@ -205,9 +208,6 @@ public class TileEntityWashingFactory extends TileEntitySlurryToSlurryFactory<Fl
     public List<Component> getInfo(@NotNull Upgrade upgrade) {
         return upgrade == Upgrade.SPEED ? UpgradeUtils.getExpScaledInfo(this, upgrade) : super.getInfo(upgrade);
     }
-
-    @Override
-    protected void sortInventoryOrTank() {}
 
     @Override
     public void parseUpgradeData(@NotNull IUpgradeData upgradeData) {

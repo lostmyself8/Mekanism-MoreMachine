@@ -19,6 +19,7 @@ import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleItem;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.util.MekanismUtils;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -54,12 +55,17 @@ public class TileEntityPigmentExtractingFactory extends TileEntityItemToPigmentF
     @Override
     protected @Nullable ItemStackToPigmentRecipe findRecipe(int process, @NotNull ItemStack fallbackInput, @NotNull IPigmentTank outputTanks) {
         PigmentStack output = outputTanks.getStack();
-        return getRecipeType().getInputCache().findTypeBasedRecipe(level, fallbackInput, recipe -> output.isTypeEqual(recipe.getOutput(fallbackInput)));
+        return getRecipeType().getInputCache().findTypeBasedRecipe(level, fallbackInput, recipe -> output.isEmpty() || output.isTypeEqual(recipe.getOutput(fallbackInput)));
     }
 
     @Override
     public boolean isValidInputItem(@NotNull ItemStack stack) {
         return containsRecipe(stack);
+    }
+
+    @Override
+    public int getBaseTicksRequired() {
+        return 5 * SharedConstants.TICKS_PER_SECOND;
     }
 
     @Override

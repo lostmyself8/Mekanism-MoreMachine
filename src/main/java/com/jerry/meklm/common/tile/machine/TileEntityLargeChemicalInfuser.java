@@ -325,6 +325,10 @@ public class TileEntityLargeChemicalInfuser extends TileEntityRecipeMachine<Chem
     public @NotNull <T> LazyOptional<T> getOffsetCapabilityIfEnabled(@NotNull Capability<T> capability, Direction side, @NotNull Vec3i offset) {
         if (this instanceof ITileEntityMekanismAccessor accessor) {
             if (capability == Capabilities.GAS_HANDLER) {
+                // 两个后侧入口共用 BACK 面，按已验证的端口偏移选择各自的输入罐。
+                if (side == getOppositeDirection()) {
+                    side = offset.equals(side.getNormal().offset(getLeftSide().getNormal())) ? getLeftSide() : getRightSide();
+                }
                 return accessor.getGasHandlerManager().resolve(capability, side);
             } else if (EnergyCompatUtils.isEnergyCapability(capability)) {
                 return accessor.getEnergyHandlerManager().resolve(capability, side);

@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -48,7 +49,9 @@ public class TileEntityCentrifugingFactory extends TileEntityGasToGasFactory<Gas
             RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
-    private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(RecipeError.NOT_ENOUGH_ENERGY);
+    private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(
+            RecipeError.NOT_ENOUGH_ENERGY,
+            RecipeError.NOT_ENOUGH_ENERGY_REDUCED_RATE);
 
     public TileEntityCentrifugingFactory(IBlockProvider blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES, GLOBAL_ERROR_TYPES);
@@ -56,7 +59,7 @@ public class TileEntityCentrifugingFactory extends TileEntityGasToGasFactory<Gas
         ConfigInfo gasConfig = configComponent.getConfig(TransmissionType.GAS);
         if (gasConfig != null) {
             gasConfig.addSlotInfo(DataType.INPUT, new GasSlotInfo(true, false, inputGasTanks));
-            List<IGasTank> ioTank = outputGasTanks;
+            List<IGasTank> ioTank = new ArrayList<>(outputGasTanks);
             ioTank.addAll(inputGasTanks);
             gasConfig.addSlotInfo(DataType.INPUT_OUTPUT, new GasSlotInfo(true, true, ioTank));
             gasConfig.fill(DataType.INPUT);
@@ -78,7 +81,7 @@ public class TileEntityCentrifugingFactory extends TileEntityGasToGasFactory<Gas
     @Override
     protected @Nullable GasToGasRecipe findRecipe(int process, @NotNull GasStack fallbackInput, @NotNull IGasTank outputTanks) {
         GasStack output = outputTanks.getStack();
-        return getRecipeType().getInputCache().findTypeBasedRecipe(level, fallbackInput, recipe -> output.isTypeEqual(recipe.getOutput(fallbackInput)));
+        return getRecipeType().getInputCache().findTypeBasedRecipe(level, fallbackInput, recipe -> output.isEmpty() || output.isTypeEqual(recipe.getOutput(fallbackInput)));
     }
 
     @Override

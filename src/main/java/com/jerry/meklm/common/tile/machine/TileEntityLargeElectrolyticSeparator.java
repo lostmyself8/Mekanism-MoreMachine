@@ -212,9 +212,9 @@ public class TileEntityLargeElectrolyticSeparator extends TileEntityRecipeMachin
     @NotNull
     @Override
     public IChemicalTankHolder<Gas, GasStack, IGasTank> getInitialGasTanks(IContentsListener listener, IContentsListener recipeCacheListener) {
-        AdjustableChemicalTankHelper<Gas, GasStack, IGasTank> builder = AdjustableChemicalTankHelper.forSideGas(this::getDirection, side -> false, side -> side == RelativeSide.FRONT);
-        builder.addTank(leftTank = ChemicalTankBuilder.GAS.output(MAX_GAS, listener), RelativeSide.FRONT);
-        builder.addTank(rightTank = ChemicalTankBuilder.GAS.output(MAX_GAS, listener), RelativeSide.FRONT);
+        AdjustableChemicalTankHelper<Gas, GasStack, IGasTank> builder = AdjustableChemicalTankHelper.forSideGas(this::getDirection, side -> false, side -> side == RelativeSide.LEFT || side == RelativeSide.RIGHT);
+        builder.addTank(leftTank = ChemicalTankBuilder.GAS.output(MAX_GAS, listener), RelativeSide.LEFT);
+        builder.addTank(rightTank = ChemicalTankBuilder.GAS.output(MAX_GAS, listener), RelativeSide.RIGHT);
         return builder.build();
     }
 
@@ -464,7 +464,9 @@ public class TileEntityLargeElectrolyticSeparator extends TileEntityRecipeMachin
             if (capability == ForgeCapabilities.FLUID_HANDLER) {
                 return accessor.getFluidHandlerManager().resolve(capability, side);
             } else if (capability == Capabilities.GAS_HANDLER) {
-                return accessor.getGasHandlerManager().resolve(capability, side);
+                // 两个前侧出口共用 FRONT 面，按已验证的端口偏移选择各自的输出罐。
+                Direction gasSide = offset.equals(getDirection().getNormal().offset(getLeftSide().getNormal())) ? getLeftSide() : getRightSide();
+                return accessor.getGasHandlerManager().resolve(capability, gasSide);
             } else if (EnergyCompatUtils.isEnergyCapability(capability)) {
                 return accessor.getEnergyHandlerManager().resolve(capability, side);
             }
