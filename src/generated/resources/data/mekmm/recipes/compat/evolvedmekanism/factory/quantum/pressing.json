@@ -1,0 +1,31 @@
+{
+  "type": "mekanism:mek_data",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "evolvedmekanism"
+    }
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:alloys/quantum"
+    },
+    "C": {
+      "tag": "forge:circuits/quantum"
+    },
+    "I": {
+      "tag": "forge:ingots/tin"
+    },
+    "P": {
+      "item": "mekmm:overclocked_pressing_factory"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "IPI",
+    "ACA"
+  ],
+  "result": {
+    "item": "mekmm:quantum_pressing_factory"
+  }
+}

@@ -34,6 +34,11 @@ sourceSets {
         runtimeClasspath += main.output + main.runtimeClasspath
     }
 
+    datagen {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output
+    }
+
     extra {
         compileClasspath += main.output
         runtimeClasspath += main.output + main.runtimeClasspath
@@ -57,6 +62,13 @@ configurations {
     extraRuntimeClasspath.extendsFrom extraLocalRuntime
     clientRuntimeClasspath.extendsFrom clientLocalRuntime
     extraClientRuntimeClasspath.extendsFrom clientExtraLocalRuntime
+
+    datagenRuntimeClasspath {
+        extendsFrom runtimeClasspath
+        // KubeJS 的日志线程会阻止 runData 退出。
+        def kubejs = forge.kubejs.get().module
+        exclude group: kubejs.group, module: kubejs.name
+    }
 
     renderNurseCfg {
         canBeConsumed = false
@@ -88,12 +100,14 @@ apply from: "$rootDir/gradle/scripts/resources.gradle"
 apply from: "$rootDir/gradle/scripts/publishing.gradle"
 apply from: "$rootDir/gradle/scripts/spotless.gradle"
 
-// 仅在 GameTest 服向模组加入测试代码和配方，避免影响普通开发环境。
-legacyForge.runs.named('gameTestServer') {
-    def gameTestMod = project.objects.newInstance(ModModel, project.mod_id)
-    gameTestMod.modSourceSets.addAll(legacyForge.mods.getByName(project.mod_id).modSourceSets)
-    gameTestMod.sourceSet(sourceSets.test)
-    loadedMods.set([gameTestMod])
+// GameTest 和数据生成各自加载专用源集，避免影响其他运行配置。
+['gameTestServer', 'data'].each { runName ->
+    legacyForge.runs.named(runName) { run ->
+        def runMod = project.objects.newInstance(ModModel, project.mod_id)
+        runMod.modSourceSets.addAll(legacyForge.mods.getByName(project.mod_id).modSourceSets)
+        runMod.modSourceSets.add(run.sourceSet)
+        run.loadedMods.set([runMod])
+    }
 }
 
 // Forge GameTest 由 runGameTestServer 执行，普通测试只扫描其余测试类。
