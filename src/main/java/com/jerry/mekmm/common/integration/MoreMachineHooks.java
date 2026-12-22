@@ -4,6 +4,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.InterModComms;
 import net.neoforged.fml.ModList;
 
+import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier;
+
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -41,7 +43,7 @@ public final class MoreMachineHooks {
         ModList modList = ModList.get();
         // Note: The modList is null when running tests
         Predicate<String> loadedCheck = modList == null ? modId -> false : modList::isLoaded;
-        evolvedMekanism = new IntegrationInfo("evolvedmekanism", loadedCheck);
+        evolvedMekanism = new IntegrationInfo("evolvedmekanism", loadedCheck.and(s -> EMFactoryTier.OVERCLOCKED != null));
         mekanismgenerators = new IntegrationInfo("mekanismgenerators", loadedCheck);
         ftbUltimine = new IntegrationInfo("ftbultimine", loadedCheck);
         appliedEnergistics = new IntegrationInfo("ae2", loadedCheck);
