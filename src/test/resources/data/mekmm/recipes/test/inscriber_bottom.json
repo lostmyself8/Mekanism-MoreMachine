@@ -1,0 +1,22 @@
+{
+  "type": "ae2:inscriber",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "ingredients": {
+    "middle": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "bottom": {
+      "item": "minecraft:shears"
+    }
+  },
+  "mode": "inscribe",
+  "result": {
+    "item": "minecraft:emerald",
+    "count": 2
+  }
+}
