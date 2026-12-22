@@ -107,6 +107,7 @@ public class GuiMoreMachineFactory extends GuiConfigurableTile<TileEntityMoreMac
             case CNC_STAMPING -> MoreMachineJEIRecipeType.CNC_STAMPING;
             case CNC_LATHING -> MoreMachineJEIRecipeType.CNC_LATHING;
             case CNC_ROLLING_MILL -> MoreMachineJEIRecipeType.CNC_ROLLING_MILL;
+            case PRESSING -> MoreMachineJEIRecipeType.PRESSING;
             case REPLICATING -> MoreMachineJEIRecipeType.REPLICATOR;
         };
         return addRenderableWidget(progressBar.jeiCategories(jeiType));

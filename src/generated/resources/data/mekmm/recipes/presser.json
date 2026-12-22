@@ -1,0 +1,30 @@
+{
+  "type": "mekanism:mek_data",
+  "key": {
+    "#": [
+      {
+        "item": "minecraft:piston"
+      },
+      {
+        "item": "minecraft:sticky_piston"
+      }
+    ],
+    "A": {
+      "tag": "mekanism:alloys/reinforced"
+    },
+    "C": {
+      "tag": "forge:circuits/elite"
+    },
+    "M": {
+      "item": "mekmm:cnc_stamper"
+    }
+  },
+  "pattern": [
+    "A#A",
+    "CMC",
+    "A#A"
+  ],
+  "result": {
+    "item": "mekmm:presser"
+  }
+}

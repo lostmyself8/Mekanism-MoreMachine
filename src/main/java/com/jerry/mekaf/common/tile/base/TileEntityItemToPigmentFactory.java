@@ -86,7 +86,7 @@ public abstract class TileEntityItemToPigmentFactory<RECIPE extends MekanismReci
         outputTank = new IPigmentTank[tier.processes];
         pigmentOutputHandlers = new IOutputHandler[tier.processes];
         for (int i = 0; i < tier.processes; i++) {
-            outputTank[i] = ChemicalTankBuilder.PIGMENT.output(MAX_CHEMICAL * tier.processes, listener);
+            outputTank[i] = ChemicalTankBuilder.PIGMENT.output(MAX_CHEMICAL * tier.processes, updateSortingListener);
             builder.addTank(outputTank[i]);
             pigmentOutputHandlers[i] = OutputHelper.getOutputHandler(outputTank[i], RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
         }
@@ -112,8 +112,8 @@ public abstract class TileEntityItemToPigmentFactory<RECIPE extends MekanismReci
     protected abstract boolean isCachedRecipeValid(@Nullable CachedRecipe<RECIPE> cached, @NotNull ItemStack stack);
 
     @Nullable
-    protected RECIPE getRecipeForInput(int process, @NotNull ItemStack fallbackInput, @Nullable IPigmentTank outputTank, boolean updateCache) {
-        if (!CommonWorldTickHandler.flushTagAndRecipeCaches) {
+    protected RECIPE getRecipeForInput(int process, @NotNull ItemStack fallbackInput, @NotNull IPigmentTank outputTank, boolean updateCache) {
+        if (outputTank.isEmpty() && !CommonWorldTickHandler.flushTagAndRecipeCaches) {
             // If our recipe caches are valid, grab our cached recipe and see if it is still valid
             CachedRecipe<RECIPE> cached = getCachedRecipe(process);
             if (cached != null && isCachedRecipeValid(cached, fallbackInput)) {
@@ -184,6 +184,9 @@ public abstract class TileEntityItemToPigmentFactory<RECIPE extends MekanismReci
                 emptyProcesses.add(processInfo);
             } else {
                 ItemStack inputStack = inputSlot.getStack();
+                if (!inputProducesOutput(processInfo.process(), inputStack, processInfo.outputTank(), false)) {
+                    continue;
+                }
                 HashedItem item = HashedItem.raw(inputStack);
                 I2PRecipeProcessInfo recipeProcessInfo = processes.computeIfAbsent(item, i -> new I2PRecipeProcessInfo());
                 recipeProcessInfo.processes.add(processInfo);

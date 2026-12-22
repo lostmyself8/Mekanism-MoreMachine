@@ -111,6 +111,7 @@ public class ClientRegistration {
             ClientRegistrationUtil.registerScreen(MoreMachineContainerTypes.CNC_STAMPER, GuiStamper::new);
             ClientRegistrationUtil.registerElectricScreen(MoreMachineContainerTypes.CNC_LATHE);
             ClientRegistrationUtil.registerElectricScreen(MoreMachineContainerTypes.CNC_ROLLING_MILL);
+            ClientRegistrationUtil.registerScreen(MoreMachineContainerTypes.PRESSER, GuiPresser::new);
 
             ClientRegistrationUtil.registerScreen(MoreMachineContainerTypes.REPLICATOR, GuiReplicator::new);
             ClientRegistrationUtil.registerScreen(MoreMachineContainerTypes.FLUID_REPLICATOR, GuiFluidReplicator::new);

@@ -29,6 +29,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkStatus;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -160,30 +162,15 @@ public class TileEntityLargeWindGenerator extends TileEntityMoreGenerator implem
         // 使用移位运算更快
         int selfChunkX = getBlockPos().getX() >> 4;
         int selfChunkZ = getBlockPos().getZ() >> 4;
-        int minY = level.getMinBuildHeight();
-        int maxY = level.getMaxBuildHeight();
-
-        BlockPos.MutableBlockPos candidate = new BlockPos.MutableBlockPos();
         for (int cx = selfChunkX - CHUNK_RADIUS; cx <= selfChunkX + CHUNK_RADIUS; cx++) {
             for (int cz = selfChunkZ - CHUNK_RADIUS; cz <= selfChunkZ + CHUNK_RADIUS; cz++) {
-                // 跳过没加载的区块
-                if (!level.isLoaded(candidate.set(cx << 4, getBlockPos().getY(), cz << 4))) {
+                // 只检查已加载区块中的风机主块，避免为相邻风机加载区块。
+                if (!(level.getChunk(cx, cz, ChunkStatus.FULL, false) instanceof LevelChunk chunk)) {
                     continue;
                 }
-                int startX = cx << 4;
-                int startZ = cz << 4;
-                for (int x = startX; x < startX + 16; x++) {
-                    for (int z = startZ; z < startZ + 16; z++) {
-                        for (int y = minY; y < maxY; y++) {
-                            candidate.set(x, y, z);
-                            // Skip self
-                            if (candidate.equals(getBlockPos())) {
-                                continue;
-                            }
-                            if (level.getBlockState(candidate).getBlock() == getBlockState().getBlock()) {
-                                return true;
-                            }
-                        }
+                for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
+                    if (blockEntity != this && blockEntity instanceof TileEntityLargeWindGenerator && !blockEntity.isRemoved()) {
+                        return true;
                     }
                 }
             }

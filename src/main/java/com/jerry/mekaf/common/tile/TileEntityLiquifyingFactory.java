@@ -18,6 +18,7 @@ import mekanism.common.registries.MekanismFluids;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.util.MekanismUtils;
 
+import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
@@ -37,10 +38,8 @@ public class TileEntityLiquifyingFactory extends TileEntityItemToFluidFactory<It
             RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
             RecipeError.INPUT_DOESNT_PRODUCE_OUTPUT);
-    // GLOBAL对应要统一处理的错误例如这里的输出储罐，在监听时应该用GLOBAL声明的Error才能正常报错
-    private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(
-            RecipeError.NOT_ENOUGH_ENERGY,
-            RecipeError.NOT_ENOUGH_OUTPUT_SPACE);
+    // 每道工序有独立的输出储罐，只有能量告警由所有工序共享。
+    private static final Set<RecipeError> GLOBAL_ERROR_TYPES = Set.of(RecipeError.NOT_ENOUGH_ENERGY);
 
     public TileEntityLiquifyingFactory(IBlockProvider blockProvider, BlockPos pos, BlockState state) {
         super(blockProvider, pos, state, TRACKED_ERROR_TYPES, GLOBAL_ERROR_TYPES);
@@ -50,13 +49,19 @@ public class TileEntityLiquifyingFactory extends TileEntityItemToFluidFactory<It
     }
 
     @Override
+    public int getBaseTicksRequired() {
+        return 5 * SharedConstants.TICKS_PER_SECOND;
+    }
+
+    @Override
     protected boolean isCachedRecipeValid(@Nullable CachedRecipe<ItemStackToFluidRecipe> cached, @NotNull ItemStack stack) {
-        return cached != null && isValidInputItem(stack);
+        return cached != null && cached.getRecipe().getInput().testType(stack) && isValidInputItem(stack);
     }
 
     @Override
     protected @Nullable ItemStackToFluidRecipe findRecipe(int process, @NotNull ItemStack fallbackInput, @NotNull IExtendedFluidTank outputTanks) {
-        return null;
+        ItemStackToFluidRecipe recipe = getRecipe(fallbackInput);
+        return recipe != null && (outputTanks.isEmpty() || outputTanks.isFluidEqual(recipe.getOutput(fallbackInput))) ? recipe : null;
     }
 
     @Override
@@ -77,12 +82,15 @@ public class TileEntityLiquifyingFactory extends TileEntityItemToFluidFactory<It
 
     @Override
     public @Nullable ItemStackToFluidRecipe getRecipe(int cacheIndex) {
-        ItemStack stack = itemInputHandlers[cacheIndex].getInput();
+        return getRecipe(itemInputHandlers[cacheIndex].getInput());
+    }
+
+    private @Nullable ItemStackToFluidRecipe getRecipe(ItemStack stack) {
         if (stack.isEmpty() || !stack.getItem().isEdible()) {
             return null;
         }
         FoodProperties food = stack.getFoodProperties(null);
-        if (food == null || food.getNutrition() == 0) {
+        if (food == null || food.getNutrition() <= 0) {
             // If the food provides no healing don't allow consuming it as it won't provide any paste
             return null;
         }

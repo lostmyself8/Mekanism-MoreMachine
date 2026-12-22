@@ -65,6 +65,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import lombok.Getter;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -108,6 +109,7 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
     @NotNull
     protected final MoreMachineFactoryType type;
 
+    @Getter
     protected MachineEnergyContainer<TileEntityMoreMachineFactory<?>> energyContainer;
     protected final List<IInventorySlot> inputSlots;
     protected final List<IInventorySlot> outputSlots;
@@ -128,14 +130,7 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
                 outputSlots.add(info.secondaryOutputSlot());
             }
         }
-        configComponent.setupItemIOConfig(inputSlots, outputSlots, energySlot, false);
-        IInventorySlot extraSlot = getExtraSlot();
-        if (extraSlot != null) {
-            ConfigInfo itemConfig = configComponent.getConfig(TransmissionType.ITEM);
-            if (itemConfig != null) {
-                itemConfig.addSlotInfo(DataType.EXTRA, new InventorySlotInfo(true, true, extraSlot));
-            }
-        }
+        setupItemConfig();
         configComponent.setupInputConfig(TransmissionType.ENERGY, energyContainer);
 
         ejectorComponent = new TileComponentEjector(this);
@@ -203,6 +198,17 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
     }
 
     protected abstract void addSlots(InventorySlotHelper builder, IContentsListener listener, IContentsListener updateSortingListener);
+
+    protected void setupItemConfig() {
+        configComponent.setupItemIOConfig(inputSlots, outputSlots, energySlot, false);
+        IInventorySlot extraSlot = getExtraSlot();
+        if (extraSlot != null) {
+            ConfigInfo itemConfig = configComponent.getConfig(TransmissionType.ITEM);
+            if (itemConfig != null) {
+                itemConfig.addSlotInfo(DataType.EXTRA, new InventorySlotInfo(true, true, extraSlot));
+            }
+        }
+    }
 
     @Nullable
     protected IInventorySlot getExtraSlot() {
@@ -447,10 +453,6 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
 
     public boolean hasSecondaryResourceBar() {
         return false;
-    }
-
-    public MachineEnergyContainer<TileEntityMoreMachineFactory<?>> getEnergyContainer() {
-        return energyContainer;
     }
 
     @Override

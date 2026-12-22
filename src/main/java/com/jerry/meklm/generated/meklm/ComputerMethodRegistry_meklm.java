@@ -2,6 +2,8 @@ package com.jerry.meklm.generated.meklm;
 
 import mekanism.common.integration.computer.FactoryRegistry;
 import mekanism.common.integration.computer.IComputerMethodRegistry;
+import mekanism.common.tile.base.TileEntityMekanism;
+import mekanism.common.tile.prefab.TileEntityProgressMachine;
 
 import com.jerry.meklm.common.tile.machine.TileEntityLargeAntiprotonicNucleosynthesizer;
 import com.jerry.meklm.common.tile.machine.TileEntityLargeAntiprotonicNucleosynthesizer$ComputerHandler;
@@ -22,12 +24,12 @@ public class ComputerMethodRegistry_meklm implements IComputerMethodRegistry {
 
     @Override
     public void register() {
-        FactoryRegistry.register(TileEntityLargeAntiprotonicNucleosynthesizer.class, TileEntityLargeAntiprotonicNucleosynthesizer$ComputerHandler::new);
-        FactoryRegistry.register(TileEntityLargeChemicalInfuser.class, TileEntityLargeChemicalInfuser$ComputerHandler::new);
-        FactoryRegistry.register(TileEntityLargeElectrolyticSeparator.class, TileEntityLargeElectrolyticSeparator$ComputerHandler::new);
-        FactoryRegistry.register(TileEntityLargePigmentMixer.class, TileEntityLargePigmentMixer$ComputerHandler::new);
-        FactoryRegistry.register(TileEntityLargeRotaryCondensentrator.class, TileEntityLargeRotaryCondensentrator$ComputerHandler::new);
-        FactoryRegistry.register(TileEntityLargeSolarNeutronActivator.class, TileEntityLargeSolarNeutronActivator$ComputerHandler::new);
-        FactoryRegistry.register(TileEntityLargeChemicalTank.class, TileEntityLargeChemicalTank$ComputerHandler::new);
+        FactoryRegistry.register(TileEntityLargeAntiprotonicNucleosynthesizer.class, TileEntityLargeAntiprotonicNucleosynthesizer$ComputerHandler::new, TileEntityProgressMachine.class, TileEntityMekanism.class);
+        FactoryRegistry.register(TileEntityLargeChemicalInfuser.class, TileEntityLargeChemicalInfuser$ComputerHandler::new, TileEntityMekanism.class);
+        FactoryRegistry.register(TileEntityLargeElectrolyticSeparator.class, TileEntityLargeElectrolyticSeparator$ComputerHandler::new, TileEntityMekanism.class);
+        FactoryRegistry.register(TileEntityLargePigmentMixer.class, TileEntityLargePigmentMixer$ComputerHandler::new, TileEntityMekanism.class);
+        FactoryRegistry.register(TileEntityLargeRotaryCondensentrator.class, TileEntityLargeRotaryCondensentrator$ComputerHandler::new, TileEntityMekanism.class);
+        FactoryRegistry.register(TileEntityLargeSolarNeutronActivator.class, TileEntityLargeSolarNeutronActivator$ComputerHandler::new, TileEntityMekanism.class);
+        FactoryRegistry.register(TileEntityLargeChemicalTank.class, TileEntityLargeChemicalTank$ComputerHandler::new, TileEntityMekanism.class);
     }
 }

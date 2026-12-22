@@ -81,7 +81,7 @@ public class AdvancedFactoryInputInventorySlot extends InputInventorySlot {
     }
 
     private AdvancedFactoryInputInventorySlot(TileEntityPressurizedReactingFactory factory, int process, IInventorySlot outputSlot, IGasTank outputTank, @Nullable IContentsListener listener, int x, int y) {
-        super(stack -> factory.isItemValidForSlot(stack) && factory.inputProducesOutput(process, stack, outputSlot, outputTank, false),
+        super(stack -> factory.isItemValidForSlot(stack) && factory.inputProducesOutput(process, stack, outputSlot, outputTank),
                 factory::isValidInputItem, listener, x, y);
     }
 

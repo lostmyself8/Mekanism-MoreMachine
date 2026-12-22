@@ -41,6 +41,7 @@ public class MoreMachineJEI implements IModPlugin {
         registration.addRecipeCategories(new StamperRecipeCategory(guiHelper, MoreMachineJEIRecipeType.CNC_STAMPING));
         registration.addRecipeCategories(new ItemStackToItemStackRecipeCategory(guiHelper, MoreMachineJEIRecipeType.CNC_LATHING, MoreMachineBlocks.CNC_LATHE));
         registration.addRecipeCategories(new ItemStackToItemStackRecipeCategory(guiHelper, MoreMachineJEIRecipeType.CNC_ROLLING_MILL, MoreMachineBlocks.CNC_ROLLING_MILL));
+        registration.addRecipeCategories(new PresserRecipeCategory(guiHelper, MoreMachineJEIRecipeType.PRESSING));
 
         registration.addRecipeCategories(new ReplicatorRecipeCategory(guiHelper, MoreMachineJEIRecipeType.REPLICATOR));
         registration.addRecipeCategories(new FluidReplicatorRecipeCategory(guiHelper, MoreMachineJEIRecipeType.FLUID_REPLICATOR));
@@ -54,6 +55,7 @@ public class MoreMachineJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry, MoreMachineJEIRecipeType.CNC_STAMPING, MoreMachineRecipeType.STAMPING);
         RecipeRegistryHelper.register(registry, MoreMachineJEIRecipeType.CNC_LATHING, MoreMachineRecipeType.LATHING);
         RecipeRegistryHelper.register(registry, MoreMachineJEIRecipeType.CNC_ROLLING_MILL, MoreMachineRecipeType.ROLLING_MILL);
+        RecipeRegistryHelper.register(registry, MoreMachineJEIRecipeType.PRESSING, MoreMachineRecipeType.PRESSING);
 
         MoreMachineRecipeRegistryHelper.registerItemReplicator(registry);
         MoreMachineRecipeRegistryHelper.registerFluidReplicator(registry);
@@ -72,6 +74,7 @@ public class MoreMachineJEI implements IModPlugin {
         MoreMachineCatalystRegistryHelper.register(registry, MoreMachineBlocks.CNC_STAMPER);
         MoreMachineCatalystRegistryHelper.register(registry, MoreMachineBlocks.CNC_LATHE);
         MoreMachineCatalystRegistryHelper.register(registry, MoreMachineBlocks.CNC_ROLLING_MILL);
+        MoreMachineCatalystRegistryHelper.register(registry, MoreMachineBlocks.PRESSER);
 
         MoreMachineCatalystRegistryHelper.register(registry, MoreMachineBlocks.REPLICATOR, MekanismJEIRecipeType.GAS_CONVERSION);
         MoreMachineCatalystRegistryHelper.register(registry, MoreMachineBlocks.FLUID_REPLICATOR, MekanismJEIRecipeType.GAS_CONVERSION);

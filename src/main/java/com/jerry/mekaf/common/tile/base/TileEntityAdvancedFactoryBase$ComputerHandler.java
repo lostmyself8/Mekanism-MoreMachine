@@ -14,6 +14,7 @@ public class TileEntityAdvancedFactoryBase$ComputerHandler extends ComputerMetho
         register(MethodData.builder("isAutoSortEnabled", TileEntityAdvancedFactoryBase$ComputerHandler::isSorting_0).returnType(Object.class));
         register(MethodData.builder("getEnergyUsage", TileEntityAdvancedFactoryBase$ComputerHandler::getLastUsage_0).returnType(Object.class));
         register(MethodData.builder("getTicksRequired", TileEntityAdvancedFactoryBase$ComputerHandler::getTicksRequired_0).returnType(Object.class).methodDescription("Total number of ticks it takes currently for the recipe to complete"));
+        register(MethodData.builder("getTicksRequired", TileEntityAdvancedFactoryBase$ComputerHandler::getTicksRequired_1).returnType(Object.class).arguments(new String[] { "process" }, new Class[] { int.class }).methodDescription("Total number of ticks currently required to complete the recipe for the specified process (zero indexed)"));
     }
 
     public static Object energySlot$getEnergyItem(TileEntityAdvancedFactoryBase subject, BaseComputerHelper helper) throws ComputerException {
@@ -30,5 +31,9 @@ public class TileEntityAdvancedFactoryBase$ComputerHandler extends ComputerMetho
 
     public static Object getTicksRequired_0(TileEntityAdvancedFactoryBase subject, BaseComputerHelper helper) throws ComputerException {
         return helper.convert(subject.getTicksRequired());
+    }
+
+    public static Object getTicksRequired_1(TileEntityAdvancedFactoryBase subject, BaseComputerHelper helper) throws ComputerException {
+        return helper.convert(subject.getTicksRequired(helper.getInt(0)));
     }
 }

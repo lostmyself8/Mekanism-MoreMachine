@@ -34,13 +34,13 @@ legacyForge {
     accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
 
     addModdingDependenciesTo(sourceSets.test)
+    addModdingDependenciesTo(sourceSets.datagen)
 
     mods {
         // define mod <-> source bindings
         "${mod_id}" {
             sourceSet(sourceSets.main)
             sourceSet(sourceSets.client)
-            sourceSet(sourceSets.test)
             sourceSet(sourceSets.extra)
             sourceSet(sourceSets.clientExtra)
         }
@@ -77,7 +77,7 @@ legacyForge {
 
         data {
             data()
-            sourceSet = sourceSets.main
+            sourceSet = sourceSets.datagen
             ideName = "Data Generation"
 
             gameDirectory.set(file('run/data'))
