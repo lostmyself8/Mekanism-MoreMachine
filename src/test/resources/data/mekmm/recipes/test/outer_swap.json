@@ -1,0 +1,24 @@
+{
+  "type": "mekmm:pressing",
+  "primary_input": {
+    "amount": 3,
+    "ingredient": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "secondary_input": {
+    "ingredient": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "tertiary_input": {
+    "amount": 2,
+    "ingredient": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "output": {
+    "item": "minecraft:diamond",
+    "count": 2
+  }
+}

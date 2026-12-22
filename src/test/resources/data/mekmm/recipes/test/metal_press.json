@@ -1,0 +1,23 @@
+{
+  "type": "immersiveengineering:metal_press",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "energy": 2400,
+  "input": {
+    "base_ingredient": {
+      "item": "minecraft:diamond"
+    },
+    "count": 3
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "base_ingredient": {
+      "tag": "forge:rods/iron"
+    },
+    "count": 2
+  }
+}
