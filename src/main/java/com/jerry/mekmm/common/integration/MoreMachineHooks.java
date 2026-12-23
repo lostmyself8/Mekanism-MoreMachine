@@ -2,6 +2,8 @@ package com.jerry.mekmm.common.integration;
 
 import net.minecraftforge.fml.ModList;
 
+import fr.iglee42.evolvedmekanism.tiers.EMFactoryTier;
+
 public final class MoreMachineHooks {
 
     private static final String EVOLVED_MEKANISM_MOD_ID = "evolvedmekanism";
@@ -18,7 +20,7 @@ public final class MoreMachineHooks {
 
     public void hookConstructor() {
         ModList modList = ModList.get();
-        EMLoaded = modList.isLoaded(EVOLVED_MEKANISM_MOD_ID);
+        EMLoaded = modList.isLoaded(EVOLVED_MEKANISM_MOD_ID) && EMFactoryTier.OVERCLOCKED != null;
         MGLoaded = modList.isLoaded(MEKANISM_GENERATOR_MOD_ID);
         AE2Loaded = modList.isLoaded(APPLIED_ENERGISTICS_MOD_ID);
         IELoaded = modList.isLoaded(IMMERSIVE_ENGINEERING_MOD_ID);
