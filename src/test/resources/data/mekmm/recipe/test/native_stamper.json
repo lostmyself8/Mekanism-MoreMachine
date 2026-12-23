@@ -1,0 +1,14 @@
+{
+  "type": "mekmm:stamper",
+  "input": {
+    "item": "minecraft:paper",
+    "count": 1
+  },
+  "mold": {
+    "item": "minecraft:brick",
+    "count": 1
+  },
+  "output": {
+    "id": "minecraft:map"
+  }
+}

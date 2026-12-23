@@ -60,7 +60,7 @@ public abstract class BasicTripleItemToItemRecipe extends TripleItemToItemRecipe
 
     @Override
     public boolean test(ItemStack first, ItemStack second, ItemStack third) {
-        return this.first.test(first) && this.second.test(second) && this.third.test(third);
+        return this.second.test(second) && ((this.first.test(first) && this.third.test(third)) || (this.first.test(third) && this.third.test(first)));
     }
 
     @Override

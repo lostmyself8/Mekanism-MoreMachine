@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -47,7 +48,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
 
     private static final List<RecipeError> TRACKED_ERROR_TYPES = List.of(
             RecipeError.NOT_ENOUGH_ENERGY,
-            TileEntityPresser.NOT_ENOUGH_PRIMARY_INPUT_ERROR,
+            RecipeError.NOT_ENOUGH_INPUT,
             RecipeError.NOT_ENOUGH_SECONDARY_INPUT,
             TileEntityPresser.NOT_ENOUGH_TERTIARY_INPUT_ERROR,
             RecipeError.NOT_ENOUGH_OUTPUT_SPACE,
@@ -72,7 +73,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
             itemConfig.addSlotInfo(DataType.INPUT_1, new InventorySlotInfo(true, false, inputSlots));
             itemConfig.addSlotInfo(DataType.INPUT_2, new InventorySlotInfo(true, false, secondarySlot));
             itemConfig.addSlotInfo(DataType.OUTPUT, new InventorySlotInfo(false, true, outputSlots));
-            List<IInventorySlot> ioSlots = inputSlots;
+            List<IInventorySlot> ioSlots = new ArrayList<>(inputSlots);
             ioSlots.addAll(outputSlots);
             ioSlots.add(secondarySlot);
             itemConfig.addSlotInfo(DataType.INPUT_OUTPUT, new InventorySlotInfo(true, true, ioSlots));
@@ -107,7 +108,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
     protected boolean isCachedRecipeValid(@Nullable CachedRecipe<TripleItemToItemRecipe> cached, @NotNull ItemStack stack) {
         if (cached != null) {
             TripleItemToItemRecipe cachedRecipe = cached.getRecipe();
-            return cachedRecipe.getFirstInput().testType(stack) && (secondarySlot.isEmpty() || cachedRecipe.getSecondInput().testType(secondarySlot.getStack())) && (tertiarySlot.isEmpty() || cachedRecipe.getThirdInput().testType(tertiarySlot.getStack()));
+            return cachedRecipe.testInputTypes(stack, secondarySlot.getStack(), tertiarySlot.getStack());
         }
         return false;
     }
@@ -119,7 +120,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
 
     @Override
     protected int getNeededInput(TripleItemToItemRecipe recipe, ItemStack inputStack) {
-        return MathUtils.clampToInt(recipe.getFirstInput().getNeededAmount(inputStack));
+        return MathUtils.clampToInt(recipe.getNeededFirstInput(inputStack, tertiarySlot.getStack()));
     }
 
     @Override

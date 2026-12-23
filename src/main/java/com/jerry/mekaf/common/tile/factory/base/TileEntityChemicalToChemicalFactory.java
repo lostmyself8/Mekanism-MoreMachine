@@ -69,12 +69,12 @@ public abstract class TileEntityChemicalToChemicalFactory<RECIPE extends Mekanis
             outputChemicalTanks.add(info.outputTank());
         }
 
-        // 172行的setupIOConfig()并不适用
         ConfigInfo chemicalConfig = configComponent.getConfig(TransmissionType.CHEMICAL);
         if (chemicalConfig != null) {
             chemicalConfig.addSlotInfo(DataType.INPUT, new ChemicalSlotInfo(true, false, inputChemicalTanks));
             chemicalConfig.addSlotInfo(DataType.OUTPUT, new ChemicalSlotInfo(false, true, outputChemicalTanks));
-            List<IChemicalTank> ioTank = outputChemicalTanks;
+            // 混合侧单独组合储罐，避免升级时把输入罐当作输出罐迁移。
+            List<IChemicalTank> ioTank = new ArrayList<>(outputChemicalTanks);
             ioTank.addAll(inputChemicalTanks);
             chemicalConfig.addSlotInfo(DataType.INPUT_OUTPUT, new ChemicalSlotInfo(true, true, ioTank));
         }

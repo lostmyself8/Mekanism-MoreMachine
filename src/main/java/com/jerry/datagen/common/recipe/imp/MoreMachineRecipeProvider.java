@@ -7,7 +7,6 @@ import com.jerry.datagen.common.recipe.builder.MoreMachineDataShapedRecipeBuilde
 import com.jerry.datagen.common.recipe.compat.EMAdvancedFactoryRecipeProvider;
 import com.jerry.datagen.common.recipe.compat.EMMoreMachineRecipeProvider;
 import com.jerry.datagen.common.recipe.compat.IERecipeProvider;
-import com.jerry.datagen.common.recipe.compat.MysticalRecipeProvider;
 import com.jerry.datagen.common.recipe.pattern.Pattern;
 import com.jerry.datagen.common.recipe.pattern.RecipePattern;
 
@@ -76,7 +75,6 @@ public class MoreMachineRecipeProvider extends BaseRecipeProvider {
         super(output, provider, existingFileHelper);
 
         // Mod Compat Recipe providers
-        checkCompat("mysticalagriculture", MysticalRecipeProvider::new);
         checkCompat("immersiveengineering", IERecipeProvider::new);
         checkCompat("evolvedmekanism", EMMoreMachineRecipeProvider::new);
         checkCompat("evolvedmekanism", EMAdvancedFactoryRecipeProvider::new);

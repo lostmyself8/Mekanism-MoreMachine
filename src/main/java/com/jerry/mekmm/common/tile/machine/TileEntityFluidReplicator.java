@@ -144,7 +144,7 @@ public class TileEntityFluidReplicator extends TileEntityProgressMachine<BasicFl
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.FLUID, TransmissionType.ITEM)
-                .setCanTankEject(tank -> tank == outputTank);
+                .setCanFluidTankEject((type, tank) -> tank == outputTank);
 
         fluidInputHandler = InputHelper.getInputHandler(inputTank, RecipeError.NOT_ENOUGH_INPUT);
         fluidOutputHandler = OutputHelper.getOutputHandler(outputTank, RecipeError.NOT_ENOUGH_OUTPUT_SPACE);

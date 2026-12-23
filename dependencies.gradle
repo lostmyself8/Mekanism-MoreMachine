@@ -9,6 +9,7 @@ dependencies {
 //    modCompileOnly(forge.jer)
 
     // Mekanism
+    compileOnly(forge.ae2)
     compileOnly(forge.mekanism)
     compileOnly(variantOf(forge.mekanism) { classifier("additions") })
     compileOnly(variantOf(forge.mekanism) { classifier("generators") })
@@ -40,11 +41,13 @@ dependencies {
     compileOnly(forge.jade)
 
     // Standard runtime mods //
+    localRuntime(forge.ae2.jei)
     localRuntime(forge.jade)
     localRuntime(forge.modernfix)
     localRuntime(forge.ferritecore)
 
     // Mekanism
+    localRuntime(forge.ae2)
     localRuntime(forge.mekanism)
     localRuntime(variantOf(forge.mekanism) { classifier("additions") })
     localRuntime(variantOf(forge.mekanism) { classifier("generators") })

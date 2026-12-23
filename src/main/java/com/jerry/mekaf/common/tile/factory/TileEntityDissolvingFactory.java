@@ -112,7 +112,7 @@ public class TileEntityDissolvingFactory extends TileEntityItemToChemicalFactory
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
                 // 有多个储罐时可以使用该方法指定某个罐是否可以弹出
-                .setCanTankEject(tank -> tank != chemicalTank);
+                .setCanChemicalTankEject((type, tank) -> tank != chemicalTank);
         usedSoFar = new long[tier.processes];
 
         chemicalInputHandler = InputHelper.getConstantInputHandler(chemicalTank);
