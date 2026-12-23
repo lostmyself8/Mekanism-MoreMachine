@@ -160,7 +160,7 @@ public class TileEntityPressurizedReactingFactory extends TileEntityAdvancedFact
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
-                .setCanTankEject(tank -> tank != inputChemicalTank);
+                .setCanChemicalTankEject((type, tank) -> tank != inputChemicalTank);
 
         fluidInputHandler = InputHelper.getInputHandler(inputFluidTank, TileEntityPressurizedReactionChamber.NOT_ENOUGH_FLUID_INPUT_ERROR);
         chemicalInputHandler = InputHelper.getInputHandler(inputChemicalTank, TileEntityPressurizedReactionChamber.NOT_ENOUGH_CHEMICAL_INPUT_ERROR);

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "type": "immersiveengineering:metal_press",
+  "energy": 2400,
+  "input": {
+    "basePredicate": {
+      "tag": "c:gems/diamond"
+    },
+    "count": 3
+  },
+  "mold": "immersiveengineering:mold_gear",
+  "result": {
+    "basePredicate": {
+      "tag": "c:rods/iron"
+    },
+    "count": 2
+  }
+}

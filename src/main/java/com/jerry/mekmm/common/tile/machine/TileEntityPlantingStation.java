@@ -138,7 +138,7 @@ public class TileEntityPlantingStation extends TileEntityProgressMachine<Plantin
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM)
-                .setCanTankEject(tank -> tank != chemicalTank);
+                .setCanChemicalTankEject((type, tank) -> tank != chemicalTank);
 
         itemInputHandler = InputHelper.getInputHandler(inputSlot, RecipeError.NOT_ENOUGH_INPUT);
         chemicalInputHandler = InputHelper.getConstantInputHandler(chemicalTank);

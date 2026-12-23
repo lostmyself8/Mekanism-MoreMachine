@@ -130,7 +130,7 @@ public class TileEntityLiquifyingFactory extends TileEntityAdvancedFactoryBase<B
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.FLUID)
-                .setCanTankEject(tank -> tank == fluidTank);
+                .setCanFluidTankEject((type, tank) -> tank == fluidTank);
     }
 
     @Override

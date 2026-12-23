@@ -103,7 +103,7 @@ public class TileEntityWashingFactory extends TileEntityChemicalToChemicalFactor
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
-                .setCanTankEject(tank -> !inputChemicalTanks.contains(tank));
+                .setCanChemicalTankEject((type, tank) -> !inputChemicalTanks.contains(tank));
 
         fluidInputHandler = InputHelper.getInputHandler(fluidTank, RecipeError.NOT_ENOUGH_SECONDARY_INPUT);
     }

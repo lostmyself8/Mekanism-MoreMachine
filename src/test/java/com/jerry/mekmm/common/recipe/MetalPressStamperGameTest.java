@@ -1,7 +1,10 @@
 package com.jerry.mekmm.common.recipe;
 
+import com.jerry.mekmm.api.recipes.StamperRecipe;
 import com.jerry.mekmm.common.registries.MoreMachineBlocks;
 import com.jerry.mekmm.common.tile.machine.TileEntityStamper;
+
+import mekanism.common.recipe.MekanismRecipeType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,37 +20,68 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 @GameTestHolder("mekmm")
 @PrefixGameTestTemplate(false)
 public class MetalPressStamperGameTest {
+
+    private static final ResourceLocation NATIVE_ID = ResourceLocation.parse("mekmm:test/native_stamper");
+    private static final ResourceLocation INSCRIBER_ID = ResourceLocation.parse("mekmm:compat/ae2/inscriber/logic_processor_print");
+    private static final ResourceLocation METAL_PRESS_ID = ResourceLocation.parse("mekmm:compat/mekmm/test/metal_press");
 
     private static ItemStack mold(String name) {
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("immersiveengineering", "mold_" + name)));
     }
 
-    @GameTest(template = "triple_item_swap", timeoutTicks = 500)
-    public static void stampsMetalPressDatapackRecipe(GameTestHelper helper) {
+    private static Map<ResourceLocation, StamperRecipe> checkRecipes(GameTestHelper helper) {
         var level = helper.getLevel();
-        var recipes = MoreMachineRecipeType.STAMPING.getRecipes(level);
-        var ids = recipes.stream().map(RecipeHolder::id).toList();
-        if (ModList.get().isLoaded("ae2")) {
-            helper.assertTrue(ids.contains(ResourceLocation.parse("mekmm:compat/ae2/stamper/printed_logic_processor")), "Native stamper recipe must remain available");
-            helper.assertTrue(ids.contains(ResourceLocation.parse("mekmm:compat/ae2/inscriber/logic_processor_print")), "AE2 bridge must remain available");
+        var type = MoreMachineRecipeType.STAMPING;
+        var recipes = type.getRecipes(level).stream().collect(Collectors.toMap(RecipeHolder::id, RecipeHolder::value));
+        var cache = type.getInputCache();
+        var nativeRecipe = recipes.get(NATIVE_ID);
+        helper.assertTrue(nativeRecipe != null && cache.findFirstRecipe(level, new ItemStack(Items.PAPER), new ItemStack(Items.BRICK)) == nativeRecipe,
+                "Native stamper recipe must remain indexed");
+        var inscriber = recipes.get(INSCRIBER_ID);
+        helper.assertTrue((inscriber != null) == ModList.get().isLoaded("ae2"), "Inscriber recipe must be present exactly when AE2 is loaded");
+        if (inscriber != null) {
+            helper.assertTrue(cache.findFirstRecipe(level, new ItemStack(Items.GOLD_INGOT), inscriber.getMold().getRepresentations().getFirst()) == inscriber,
+                    "Stamper index must select the imported inscriber recipe");
         }
-        var pressId = ResourceLocation.parse("mekmm:compat/mekmm/test/metal_press");
-        if (!ModList.get().isLoaded("immersiveengineering")) {
-            helper.assertFalse(ids.contains(pressId), "Metal press recipe requires Immersive Engineering");
-            var cache = MoreMachineRecipeType.STAMPING.getInputCache();
+        var press = recipes.get(METAL_PRESS_ID);
+        if (ModList.get().isLoaded("immersiveengineering")) {
+            helper.assertTrue(press != null && cache.findFirstRecipe(level, new ItemStack(Items.DIAMOND, 5), mold("gear")) == press,
+                    "Stamper index must select the imported metal press recipe");
+        } else {
+            helper.assertTrue(press == null, "Metal press recipe requires Immersive Engineering");
             helper.assertTrue(cache.findFirstRecipe(level, new ItemStack(Items.DIAMOND), new ItemStack(Items.SHEARS)) == null,
                     "Unmatched inputs must remain usable without Immersive Engineering");
+        }
+        return recipes;
+    }
+
+    // 清理 Mekanism 的全局缓存时，避免与其他机器的加工测试并发。
+    @GameTest(template = "triple_item_swap", batch = "stamper_recipe_reload", timeoutTicks = 500)
+    public static void stampsMetalPressDatapackRecipe(GameTestHelper helper) {
+        var before = checkRecipes(helper);
+        MekanismRecipeType.clearCache();
+        var after = checkRecipes(helper);
+        helper.assertTrue(before.keySet().equals(after.keySet()), "Stamper recipe IDs changed after clearing the cache");
+        for (var id : List.of(INSCRIBER_ID, METAL_PRESS_ID)) {
+            if (before.containsKey(id)) {
+                helper.assertTrue(before.get(id) != after.get(id), "Expected a rebuilt recipe for " + id);
+            }
+        }
+        var press = after.get(METAL_PRESS_ID);
+        if (press == null) {
             helper.succeed();
             return;
         }
-        helper.assertTrue(ids.contains(pressId), "Data pack metal press recipe must appear in the stamper recipe list");
-        var press = recipes.get(ids.indexOf(pressId)).value();
+        var level = helper.getLevel();
         var mold = mold("gear");
         var input = new ItemStack(Items.DIAMOND, 5);
-        helper.assertTrue(MoreMachineRecipeType.STAMPING.getInputCache().findFirstRecipe(level, input, mold) == press, "Stamper index must select the imported recipe");
         helper.assertFalse(press.test(input.copyWithCount(2), mold), "Metal press ingredient requires three diamonds");
         var pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, MoreMachineBlocks.CNC_STAMPER.get());

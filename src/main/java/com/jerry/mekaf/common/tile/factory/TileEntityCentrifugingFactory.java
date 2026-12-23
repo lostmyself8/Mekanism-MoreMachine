@@ -61,7 +61,7 @@ public class TileEntityCentrifugingFactory extends TileEntityChemicalToChemicalF
 
         ejectorComponent = new TileComponentEjector(this);
         ejectorComponent.setOutputData(configComponent, TransmissionType.ITEM, TransmissionType.CHEMICAL)
-                .setCanTankEject(tank -> !inputChemicalTanks.contains(tank));
+                .setCanChemicalTankEject((type, tank) -> !inputChemicalTanks.contains(tank));
     }
 
     @Override
