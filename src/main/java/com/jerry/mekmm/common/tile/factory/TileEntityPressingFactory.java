@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -72,7 +73,7 @@ public class TileEntityPressingFactory extends TileEntityMoreMachineItemToItemFa
             itemConfig.addSlotInfo(DataType.INPUT_1, new InventorySlotInfo(true, false, inputSlots));
             itemConfig.addSlotInfo(DataType.INPUT_2, new InventorySlotInfo(true, false, secondarySlot));
             itemConfig.addSlotInfo(DataType.OUTPUT, new InventorySlotInfo(false, true, outputSlots));
-            List<IInventorySlot> ioSlots = inputSlots;
+            List<IInventorySlot> ioSlots = new ArrayList<>(inputSlots);
             ioSlots.addAll(outputSlots);
             ioSlots.add(secondarySlot);
             itemConfig.addSlotInfo(DataType.INPUT_OUTPUT, new InventorySlotInfo(true, true, ioSlots));

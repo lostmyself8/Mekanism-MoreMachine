@@ -120,10 +120,10 @@ public class TileEntityLiquifyingFactory extends TileEntityAdvancedFactoryBase<B
             outputItemSlots.add(info.outputSlot());
         }
 
-        List<IInventorySlot> inputSlots = inputItemSlots;
-        // 将流体槽位放置在最前面，在使用安装器升级时槽位里的物品就不会错位
+        // 流体容器槽仅在侧面配置中排在最前，升级时单独迁移。
+        List<IInventorySlot> inputSlots = new ArrayList<>(inputItemSlots);
         inputSlots.addFirst(fluidDrainSlot);
-        List<IInventorySlot> outputSlots = outputItemSlots;
+        List<IInventorySlot> outputSlots = new ArrayList<>(outputItemSlots);
         outputSlots.addFirst(fluidOutputSlot);
         configComponent.setupItemIOConfig(inputSlots, outputSlots, energySlot, false);
         configComponent.setupOutputConfig(TransmissionType.FLUID, fluidTank, RelativeSide.RIGHT);
