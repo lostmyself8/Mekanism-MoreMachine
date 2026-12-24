@@ -65,6 +65,9 @@ apply from: "$rootDir/gradle/scripts/resources.gradle"
 apply from: "$rootDir/gradle/scripts/publishing.gradle"
 apply from: "$rootDir/gradle/scripts/spotless.gradle"
 
+tasks.named('test', Test) {
+    failOnNoDiscoveredTests = false
+}
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = "UTF-8"
