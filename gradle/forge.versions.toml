@@ -7,8 +7,6 @@ mekanism = "1.21.1-10.7.20.86"
 ae2 = "19.2.11"
 shimmer = "1.20.1-0.2.4"
 ccTweaked = "1.113.1"
-cucumber = "1.21.1-8.0.16"
-mysticalagriculture = "1.21.1-8.0.27"
 architectury = "13.0.8"
 
 ## ftb mod ##
@@ -29,6 +27,8 @@ mekanismcovers = "6071684"
 igleelibrary = "7000755"
 evolvedmekanism = "7321395"
 immersiveengineering = "6733669"
+mysticalagriculture = "8344249"
+cucumber = "8035802"
 
 ## libs ##
 jech = "4.5.22"
@@ -51,8 +51,6 @@ ae2                 = { module = "org.appliedenergistics:appliedenergistics2", v
 shimmer             = { module = "com.lowdragmc.shimmer:Shimmer-forge", version.ref = "shimmer" }
 crt                 = { module = "com.blamejared.crafttweaker:CraftTweaker-neoforge-1.21.1", version.ref = "crt" }
 cucumber            = { module = "com.blakebr0.cucumber:Cucumber", version.ref = "cucumber" }
-mysticalagriculture = { module = "com.blakebr0.mysticalagriculture:MysticalAgriculture", version.ref = "mysticalagriculture" }
-architectury        = { module = "dev.architectury:architectury-neoforge", version.ref = "architectury" }
 
 ftblibrary          = { module = "dev.ftb.mods:ftb-library-neoforge", version.ref = "ftblibrary" }
 ftbultimine         = { module = "dev.ftb.mods:ftb-ultimine-neoforge", version.ref = "ftbultimine" }
@@ -68,6 +66,8 @@ mekanismcovers      = { module = "curse.maven:mekanism-covers-1119874", version.
 igleelibrary        = { module = "curse.maven:iglee-library-541199", version.ref = "igleelibrary" }
 evolvedmekanism     = { module = "curse.maven:evolved-mekanism-1230085", version.ref = "evolvedmekanism" }
 immersiveengineering= { module = "curse.maven:immersive-engineering-231951", version.ref = "immersiveengineering" }
+mysticalagriculture = { module = "curse.maven:mystical-agriculture-246640", version.ref = "mysticalagriculture" }
+cucumber            = { module = "curse.maven:cucumber-272335", version.ref = "cucumber" }
 
 jecharacters        = { module = "dev:jecharacters-1.21-neoforge", version.ref = "jech" }
 [bundles]
