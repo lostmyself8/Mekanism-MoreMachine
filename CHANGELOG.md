@@ -1,5 +1,20 @@
 # ChangeLog
 
+## Version [v1.2.2](https://github.com/lostmyself8/Mekanism-MoreMachine/compare/v1.2.1-1.20.1...v1.2.2-1.20.1)
+### Added
+
+- feat: dimension-aware Ambient Gas Collector by @GongShun-123 in [#207](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/207)
+- 同步部分1.21.1的更新 by @lostmyself8 in [#275](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/275)
+- add test by @lostmyself8 in [#277](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/277)
+
+### Fixed
+
+- 给loot_table添加forge condition by @lostmyself8 in [#263](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/263)
+- 给loot_table添加forge condition by @lostmyself8 in [#274](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/274)
+- 同步部分1.21.1的更新 by @lostmyself8 in [#275](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/275)
+- apply #267 by @lostmyself8 in [#278](https://github.com/lostmyself8/Mekanism-MoreMachine/pull/278)
+
+ 
 ## Version [v1.2.1](https://github.com/lostmyself8/Mekanism-MoreMachine/compare/v1.2.0-1.20.1...v1.2.1-1.20.1)
 ### Fixed
 
