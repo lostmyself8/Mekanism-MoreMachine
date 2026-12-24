@@ -9,8 +9,6 @@ kubejs = "2001.6.5-build.20"
 modernui = "6ksT8CWg" #3.11.1.6
 mekanism = "1.20.1-10.4.16.80"
 ae2 = "15.2.9"
-cucumber = "1.20.1-7.0.15"
-mysticalagriculture = "1.20.1-7.0.23"
 
 ## modrinth maven ##
 jade = "11.13.2+forge"
@@ -26,6 +24,8 @@ igleelibrary = "6987117"
 architectury = "5137938"
 evolvedmekanism = "7117024"
 immersiveengineering = "6206989"
+cucumber = "6880321"
+mysticalagriculture = "6880326"
 
 ## libs ##
 jech = "4.5.16"
@@ -46,8 +46,6 @@ shimmer             = { module = "com.lowdragmc.shimmer:Shimmer-forge", version.
 crt                 = { module = "com.blamejared.crafttweaker:CraftTweaker-forge-1.20.1", version.ref = "crt" }
 kubejs              = { module = "dev.latvian.mods:kubejs-forge", version.ref = "kubejs" }
 ae2                 = { module = "appeng:appliedenergistics2-forge", version.ref = "ae2" }
-cucumber            = { module = "com.blakebr0.cucumber:Cucumber", version.ref = "cucumber" }
-mysticalagriculture = { module = "com.blakebr0.mysticalagriculture:MysticalAgriculture", version.ref = "mysticalagriculture" }
 
 jade                = { module = "maven.modrinth:jade", version.ref = "jade" }
 embeddium           = { module = "maven.modrinth:embeddium", version.ref = "embeddium" }
@@ -61,6 +59,8 @@ igleelibrary        = { module = "curse.maven:iglee-library-541199", version.ref
 architectury        = { module = "curse.maven:architectury-api-419699", version.ref = "architectury" }
 evolvedmekanism     = { module = "curse.maven:evolved-mekanism-1230085", version.ref = "evolvedmekanism" }
 immersiveengineering= { module = "curse.maven:immersive-engineering-231951", version.ref = "immersiveengineering" }
+mysticalagriculture = { module = "curse.maven:mystical-agriculture-246640", version.ref = "mysticalagriculture" }
+cucumber            = { module = "curse.maven:cucumber-272335", version.ref = "cucumber" }
 
 jecharacters        = { module = "dev:jecharacters-1.20.1-forge", version.ref = "jech" }
 rhino               = { module = "dev.latvian.mods:rhino-forge", version.ref = "rhino" }
