@@ -78,11 +78,6 @@ public class MoreMachineDataGenerator {
         });
     }
 
-    /**
-     * Basically a copy of {@link DataProvider#saveStable(CachedOutput, JsonElement, Path)} but it takes a consumer of
-     * the output stream instead of serializes json using GSON.
-     * Use it to write arbitrary files.
-     */
     @SuppressWarnings({ "UnstableApiUsage", "deprecation" })
     public static CompletableFuture<?> save(CachedOutput cache, IOConsumer<OutputStream> osConsumer, Path path) {
         return CompletableFuture.runAsync(() -> {
