@@ -55,7 +55,6 @@ dependencies {
 
     // Standard runtime mods //
     localRuntime(forge.jade)
-    localRuntime(forge.modernfix)
     localRuntime(forge.ferritecore)
 
     // Mekanism

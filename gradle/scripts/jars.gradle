@@ -43,6 +43,7 @@ afterEvaluate {
     }
 }
 
+def mekanismModule = forge.mekanism.get().module
 def remapMekanismJarJarMetadata = { File jarFile ->
     def jarUri = URI.create("jar:${jarFile.toURI()}")
     try (def zipfs = FileSystems.newFileSystem(jarUri, [create: 'false'])) {
@@ -62,7 +63,7 @@ def remapMekanismJarJarMetadata = { File jarFile ->
         boolean changed = false
         metadata.jars.each { jar ->
             def identifier = jar.identifier
-            if (identifier?.group == 'com.github.QiuYe-123' && identifier?.artifact == 'Mekanism') {
+            if (identifier?.group == mekanismModule.group && identifier?.artifact == mekanismModule.name) {
                 def artifact = artifactByPathSuffix.find { suffix, ignored -> jar.path.endsWith(suffix) }?.value
                 if (artifact != null) {
                     identifier.artifact = artifact
