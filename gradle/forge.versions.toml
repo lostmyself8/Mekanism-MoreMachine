@@ -13,17 +13,16 @@ ftblibrary = "2101.1.31"
 ftbultimine  = "2101.1.13"
 
 ## modrinth maven ##
-sodium = "mc26.1.2-0.9.1-neoforge"
-iris = "1.11.2+26.1-neoforge"
-jade = "26.0.10+neoforge"
+sodium = "mc26.4-0.9.4-neoforge"
+iris = "1.12.5+26.4.1-neoforge"
+jade = "26.4.3+neoforge"
 jer = "1.6.0.17"
 ferritecore = "9.0.0-neoforge"
-modernfix = "5.27.0+mc26.1"
-distanthorizons = "3.2.0-b-26.1.2"
+distanthorizons = "3.5.0-26.4.1"
 modernui = "RM220vWV" #3.12.0.2 - not yet for 26.1
 
 ## curseforge maven ##
-spark = "8275631"
+spark = "10559846"
 mekanismcovers = "6071684"
 igleelibrary = "7000755"
 evolvedmekanism = "7321395"
@@ -34,9 +33,9 @@ jech = "4.5.22"
 
 
 [libraries]
-jei-common-api      = { module = "mezz.jei:jei-26.1.2-common-api", version.ref = "jei" }
-jei-neoforge-api       = { module = "mezz.jei:jei-26.1.2-neoforge-api", version.ref = "jei" }
-jei-neoforge-impl      = { module = "mezz.jei:jei-26.1.2-neoforge", version.ref = "jei" }
+jei-common-api      = { module = "mezz.jei:jei-26.4.1-common-api", version.ref = "jei" }
+jei-neoforge-api       = { module = "mezz.jei:jei-26.4.1-neoforge-api", version.ref = "jei" }
+jei-neoforge-impl      = { module = "mezz.jei:jei-26.4.1-neoforge", version.ref = "jei" }
 emi                 = { module = "dev.emi:emi-neoforge", version.ref = "emi" }
 jer                 = { module = "maven.modrinth:just-enough-resources-jer", version.ref = "jer" }
 
@@ -57,7 +56,6 @@ jade                = { module = "maven.modrinth:jade", version.ref = "jade" }
 sodium              = { module = "maven.modrinth:sodium", version.ref = "sodium" }
 iris                = { module = "maven.modrinth:iris", version.ref = "iris" }
 ferritecore         = { module = "maven.modrinth:uXXizFIs", version.ref = "ferritecore" }
-modernfix           = { module = "maven.modrinth:modernfix", version.ref = "modernfix" }
 distanthorizons     = { module = "maven.modrinth:uCdwusMi", version.ref = "distanthorizons" }
 modernui            = { module = "maven.modrinth:modern-ui", version.ref = "modernui" }
 
