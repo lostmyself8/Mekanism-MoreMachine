@@ -1,6 +1,6 @@
 [versions]
-minecraft = "26.1.2"
-neoForge = "26.1.2.74"
+minecraft = "26.4.1"
+neoForge = "26.4.1.5"
 loader = "4"
 spotless = "8.4.0"
 modDevGradle = "2.0.141"
