@@ -50,7 +50,6 @@ import mekanism.common.recipe.lookup.cache.InputRecipeCache.SingleItem;
 import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
 import mekanism.common.registries.MekanismFluids;
 import mekanism.common.tier.FactoryTier;
-import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.upgrade.IUpgradeData;
 import mekanism.common.util.InventoryUtils;
@@ -320,9 +319,7 @@ public class TileEntityLiquifyingFactory extends TileEntityAdvancedFactoryBase<B
             for (int i = 0; i < data.outputSlots.size(); i++) {
                 outputItemSlots.get(i).setStack(data.outputSlots.get(i).getStack());
             }
-            for (ITileComponent component : getComponents()) {
-                component.read(data.components, provider);
-            }
+            readUpgradeComponents(data.components, provider);
             fluidTank.deserializeNBT(provider, data.fluidTank.serializeNBT(provider));
             fluidDrainSlot.deserializeNBT(provider, data.fluidInputSlot.serializeNBT(provider));
             fluidOutputSlot.deserializeNBT(provider, data.fluidOutputSlot.serializeNBT(provider));

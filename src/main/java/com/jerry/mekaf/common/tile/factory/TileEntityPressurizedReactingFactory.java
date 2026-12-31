@@ -49,7 +49,6 @@ import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.recipe.lookup.ITripleRecipeLookupHandler.ItemFluidChemicalRecipeLookupHandler;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.ItemFluidChemical;
 import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
-import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.TileComponentEjector;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
@@ -351,9 +350,7 @@ public class TileEntityPressurizedReactingFactory extends TileEntityAdvancedFact
             for (int i = 0; i < data.outputSlots.size(); i++) {
                 outputItemSlots.get(i).setStack(data.outputSlots.get(i).getStack());
             }
-            for (ITileComponent component : getComponents()) {
-                component.read(data.components, provider);
-            }
+            readUpgradeComponents(data.components, provider);
             inputChemicalTank.deserializeNBT(provider, data.inputChemicalTank.serializeNBT(provider));
             inputFluidTank.deserializeNBT(provider, data.inputFluidTank.serializeNBT(provider));
             outputChemicalTank.deserializeNBT(provider, data.outputTank.serializeNBT(provider));

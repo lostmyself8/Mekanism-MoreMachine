@@ -25,7 +25,6 @@ import mekanism.common.integration.computer.ComputerException;
 import mekanism.common.integration.computer.annotation.ComputerMethod;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.recipe.lookup.monitor.FactoryRecipeCacheLookupMonitor;
-import mekanism.common.tile.component.ITileComponent;
 import mekanism.common.tile.component.config.ConfigInfo;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.component.config.slot.ChemicalSlotInfo;
@@ -193,9 +192,7 @@ public abstract class TileEntityChemicalToChemicalFactory<RECIPE extends Mekanis
             for (int i = 0; i < data.outputTanks.size(); i++) {
                 outputChemicalTanks.get(i).setStack(data.outputTanks.get(i).getStack());
             }
-            for (ITileComponent component : getComponents()) {
-                component.read(data.components, provider);
-            }
+            readUpgradeComponents(data.components, provider);
         } else {
             super.parseUpgradeData(provider, upgradeData);
         }
