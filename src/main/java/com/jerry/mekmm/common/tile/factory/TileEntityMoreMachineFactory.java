@@ -56,6 +56,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -394,6 +395,7 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
     @Override
     public void loadAdditional(@NotNull CompoundTag nbt, @NotNull HolderLookup.Provider provider) {
         super.loadAdditional(nbt, provider);
+        MoreMachineUtils.sanitizeSideConfig(configComponent);
         if (nbt.contains(SerializationConstants.PROGRESS, Tag.TAG_INT_ARRAY)) {
             int[] savedProgress = nbt.getIntArray(SerializationConstants.PROGRESS);
             if (tier.processes != savedProgress.length) {
@@ -433,6 +435,13 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
     protected void applyImplicitComponents(@NotNull BlockEntity.DataComponentInput input) {
         super.applyImplicitComponents(input);
         sorting = input.getOrDefault(MekanismDataComponents.SORTING, sorting);
+        MoreMachineUtils.sanitizeSideConfig(configComponent);
+    }
+
+    @Override
+    public void setConfigurationData(HolderLookup.Provider provider, Player player, CompoundTag data) {
+        super.setConfigurationData(provider, player, data);
+        MoreMachineUtils.sanitizeSideConfig(configComponent);
     }
 
     @Override
@@ -489,6 +498,7 @@ public abstract class TileEntityMoreMachineFactory<RECIPE extends MekanismRecipe
             for (ITileComponent component : getComponents()) {
                 component.read(data.components, provider);
             }
+            MoreMachineUtils.sanitizeSideConfig(configComponent);
         } else {
             super.parseUpgradeData(provider, upgradeData);
         }
